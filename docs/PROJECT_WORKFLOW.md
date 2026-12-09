@@ -53,6 +53,17 @@ Jira is used to manage:
 
 Project decisions are recorded in Jira so that they remain traceable independently of ChatGPT conversations.
 
+The detailed rules for using Jira are maintained in **[JIRA_ISSUE_USAGE.md](JIRA_ISSUE_USAGE.md)**.
+
+This document defines:
+- The purpose and appropriate use of each Jira issue type.
+- How issues should be related to each other.
+- Requirement identification, lifecycle and maturity tracking.
+- Workflows for Requirements, Tasks and Bugs.
+- The division of responsibilities between Jira and GitHub.
+
+These rules provide the practical operating guidelines for applying Jira within the project workflow.
+
 ### 2.2 GitHub
 
 The Digital Library source code and project documentation are maintained in:
