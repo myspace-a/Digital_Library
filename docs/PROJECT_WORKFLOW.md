@@ -989,6 +989,32 @@ The project must document:
 
 Production data must not be unnecessarily exposed to development or testing.
 
+### 14.1 Current Digital Library Environment Configuration
+
+The current Digital Library R2 environment strategy, approved under Jira decision DL-2, is:
+
+| Environment | Selected approach | Purpose |
+|---|---|---|
+| Development | Codex CLI / ChatGPT | Development and implementation |
+| Test | Cloudflare Pages | Deployment and testing before production |
+| Production | GitHub Pages | Live application used with real library data |
+
+**Environment URLs:**
+
+- Test: https://digital-library-d19.pages.dev/
+- Production: https://myspace-a.github.io/Digital_Library/
+
+The test environment is publicly accessible. Installing it as a PWA is optional.
+
+**Operating principles:**
+
+- New changes are developed before being deployed to Test.
+- Changes must be tested before promotion to Production.
+- Production remains on GitHub Pages until the R2 release strategy establishes otherwise.
+- Test and Production must be treated as separate environments.
+- Production data must be protected from development and testing activities.
+- Hosting-provider choices may be reconsidered through an explicit project decision; the logical separation of environments should remain.
+
 ---
 
 # 15. Data Protection
