@@ -1,7 +1,7 @@
 # Digital Library --- Learnings & Retrospective
 
 **Document status:** Initial baseline\
-**Last updated:** 2026-11-14\
+**Last updated:** 2026-12-11\
 **Purpose:** Capture project learnings, reflect on what worked and what
 did not, and build a reusable approach for future AI-assisted software
 projects.
@@ -212,24 +212,32 @@ The production snapshot is expected to contain only non-sensitive
 library information, such as the list of books read and whether a book
 is owned.
 
-### 4.2 Learning
 
-**Learning:** Define the development, test, and production environments
-explicitly as part of the project architecture.
+### 4.2 R2 decision and future considerations
 
-A project should not treat hosting as a single undifferentiated
-destination. The purpose of each environment and the path by which
-changes move between them should be clear.
+**R2 decision (approved):**
 
-**Further reusable insight:** Separate the *environment design* from the
-*hosting provider choice*. The same logical environment model can be
-retained even if another project uses a different provider. For future
-projects, Cloudflare could potentially be used for both test and
-production, rather than assuming that the current Digital Library
-provider choices must be repeated.
+The selected hosting providers for Digital Library R2 are:
 
-**Classification:** Reusable, with the specific provider selection
-remaining project-specific.
+- Test environment: Cloudflare Pages.
+- Production environment: GitHub Pages.
+
+This separation is part of the approved R2 environment strategy.
+
+**Learning for future projects:**
+
+Consider using Cloudflare Pages for both test and production environments instead of automatically selecting different hosting providers.
+
+Using the same provider does not mean combining the environments. Test and production should remain logically separated, with appropriate deployment controls, configuration and access rules.
+
+**Key takeaway:**
+
+Environment separation and hosting-provider selection are two distinct architectural decisions.
+
+The environment strategy should define the purpose and separation of each environment first. Hosting providers should then be selected according to project needs.
+
+**Classification:** Reusable learning, with the specific R2 provider selection remaining project-specific.
+
 
 ### 4.3 Practical implications for future projects
 
@@ -313,11 +321,9 @@ identifier so a lesson can be referenced in later discussions.
                                  knowledge from                        
                                  reusable lessons.                     
 
-  L-009          Environments    Define development,  Reusable         Initial
-                                 test, and production                  
-                                 independently of                      
-                                 hosting-provider                      
-                                 choices.                              
+  L-009          
+Separate environment strategy from hosting-provider selection. Consider using Cloudflare for both test and production in future projects.
+                              
   -----------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
