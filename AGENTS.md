@@ -16,9 +16,9 @@ GitHub is authoritative for code, detailed specifications and stable documentati
   environments, testing and release guidance, especially sections 12–17.
 - Use the [Jira issue rules](docs/JIRA_ISSUE_USAGE.md) for traceability,
   approval status and the distinction between implementation and verification.
-- Check [Digital Library App Requirements](Digital%20Library%20App%20Requirements)
-  for functional detail. Confirm which existing behaviours apply to R2 against
-  approved decisions and the task. Do not infer missing requirement IDs.
+- Use the [R1 requirements](docs/reference/r1/R1_REQUIREMENTS.md) only for
+  historical context. Confirm R2 scope against approved R2 requirements and
+  decisions. Do not infer missing requirement IDs.
 - Read the [migration strategy](docs/architecture/Data%20Migration%20strategy.md)
   (DL-4) before changing R1 import, validation or recovery.
 - Read the [backup strategy](docs/architecture/Back%20up%20strategy.md)
