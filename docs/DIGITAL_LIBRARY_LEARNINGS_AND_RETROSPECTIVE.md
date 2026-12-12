@@ -1,7 +1,7 @@
 # Digital Library --- Learnings & Retrospective
 
 **Document status:** Initial baseline\
-**Last updated:** 2026-12-11\
+**Last updated:** 2026-12-12\
 **Purpose:** Capture project learnings, reflect on what worked and what
 did not, and build a reusable approach for future AI-assisted software
 projects.
@@ -120,11 +120,26 @@ consistently across Jira and GitHub.
 **Learning:** Use a controlled branch and review workflow rather than
 making every change directly on the production branch.
 
-**Practical implication:** - Keep the main branch in a known, stable
-state. - Develop changes on appropriately named feature branches. -
-Review changes before merging. - Merge only after the relevant checks
-and tests have been completed. - Keep project documentation aligned with
-the actual repository structure and workflow.
+During [DL-7](https://myspace-a.atlassian.net/browse/DL-7) planning,
+we identified a trade-off for solo development. A separate branch and
+pull request for every small edit can add overhead with little reduction
+in risk. Selective branching can keep routine work simple while giving
+riskier changes closer review.
+
+**Practical implications:**
+
+-   Assess complexity and risk before choosing how to work. Simple,
+    low-risk changes can go directly to the development branch.
+-   Isolate significant, complex or risky work on appropriately named
+    temporary branches. Review changes, complete relevant checks and
+    tests, and obtain explicit owner authorization before merging.
+-   Keep the production branch stable with stronger protections.
+    Production promotion requires explicit owner authorization.
+-   Keep project documentation aligned with the repository and workflow.
+
+**Potential methodology improvement:** Choose a branching model for each
+project based on team size, development complexity and operational risk.
+Consider what each additional review step protects.
 
 **Classification:** Reusable.
 
@@ -156,6 +171,32 @@ protected. - Consider backup, restore, and migration behaviour. - Define
 how changes move from development through testing to production. -
 Include installation and update behaviour when building a PWA. -
 Document architectural constraints and known limitations.
+
+**Classification:** Reusable.
+
+**Learning:** Application rollback and data recovery are separate concerns.
+
+During DL-7 release planning, we identified a risk. After an upgrade,
+people may add books or edit existing records, and the data model may
+change. An older application may misread the current library. Restoring
+a pre-upgrade backup could discard every edit made since the upgrade.
+These are planning scenarios. Neither production rollback nor fixing
+forward was tested as part of this decision.
+
+**Practical implications:**
+
+-   Prioritize data integrity over speed. Safeguard the latest user data
+    and check the previous version against current local and cloud data.
+-   Keep compatible data in place. If compatibility is uncertain, pause
+    rollback and assess options. Restoring data needs separate approval.
+-   As production data evolves, prefer fixing forward when a safe fix
+    is feasible, especially if rollback puts newer records at risk.
+-   Define and test both procedures with test data before release.
+
+**Potential methodology improvement:** During release planning for projects
+with valuable user data, coordinate separate procedures for rolling back
+code and recovering data. Include a rehearsal with records added or
+changed after migration.
 
 **Classification:** Reusable.
 
@@ -296,9 +337,10 @@ identifier so a lesson can be referenced in later discussions.
                                  questions, tasks,                     
                                  and bugs.                             
 
-  L-004          Git workflow    Use feature branches Reusable         Initial
-                                 and review changes                    
-                                 before merging.                       
+  L-004          Git workflow    Match branching to   Reusable         Initial
+                                 team size and risk.
+                                 Review before
+                                 merging (DL-7).
 
   L-005          Testing         Plan acceptance and  Reusable         Initial
                                  regression testing                    
@@ -324,6 +366,12 @@ identifier so a lesson can be referenced in later discussions.
   L-009          
 Separate environment strategy from hosting-provider selection. Consider using Cloudflare for both test and production in future projects.
                               
+  L-010          Recovery        Plan code rollback   Reusable         Initial
+                                 and data recovery
+                                 separately but
+                                 coordinate both
+                                 (DL-7).
+
   -----------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
