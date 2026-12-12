@@ -1,0 +1,116 @@
+# Digital Library R2 agent instructions
+
+## Purpose and scope
+
+These instructions apply to documentation and implementation work throughout
+this repository in Codex Cloud and Codex CLI. The project owner approves
+product, architecture and project decisions. ChatGPT supports analysis and
+review. Agents carry out controlled repository changes.
+
+## Authoritative project references
+
+Jira project `DL` records work, decisions, requirement IDs, status and maturity.
+GitHub is authoritative for code, detailed specifications and stable documentation.
+
+- Consult the [project workflow](docs/PROJECT_WORKFLOW.md) for responsibilities,
+  environments, testing and release guidance, especially sections 12–17.
+- Use the [Jira issue rules](docs/JIRA_ISSUE_USAGE.md) for traceability,
+  approval status and the distinction between implementation and verification.
+- Check [Digital Library App Requirements](Digital%20Library%20App%20Requirements)
+  for functional detail. Confirm which existing behaviours apply to R2 against
+  approved decisions and the task. Do not infer missing requirement IDs.
+- Read the [migration strategy](docs/architecture/Data%20Migration%20strategy.md)
+  (DL-4) before changing R1 import, validation or recovery.
+- Read the [backup strategy](docs/architecture/Back%20up%20strategy.md)
+  (DL-5) before changing backup or restore. Distinguish agreed requirements
+  from open technical feasibility checks.
+- Consult [learnings and retrospective](docs/DIGITAL_LIBRARY_LEARNINGS_AND_RETROSPECTIVE.md)
+  for past risks and lessons. A lesson alone does not grant approval.
+
+## Before starting a task
+
+- Read the task and applicable references. Work from recorded information
+  without assuming access to previous ChatGPT conversations.
+- Verify the repository, intended base branch and working tree. Inspect the
+  relevant files and current behaviour before editing.
+- Identify approved requirements, decisions, acceptance criteria, dependencies,
+  gaps and conflicts. Keep supplied Jira keys and `RQ-###` IDs distinct.
+- If Jira is unavailable, use the task and repository evidence and report what
+  could not be confirmed. Ask the owner before proceeding with work that
+  depends on missing essential information or a significant unresolved decision.
+
+## Scope and decision boundaries
+
+- Limit each change to the requested, approved scope. Preserve unrelated
+  behaviour, documentation and existing user changes.
+- Make routine implementation choices within scope and report material
+  assumptions. Do not redefine requirements or decide architecture independently.
+- Prefer simple, maintainable solutions consistent with nearby files. Avoid
+  unnecessary dependencies, refactoring and formatting changes.
+- Report additional opportunities separately for approval.
+
+## Documentation changes
+
+- Update the authoritative document instead of creating duplicates. Preserve
+  approved decisions, historical context, terminology and requirement IDs.
+- Use English and Markdown where appropriate. Label proposals clearly and
+  verify relative links, filenames and cross-references.
+- Keep documentation-only changes out of application code and configuration.
+
+## Implementation changes
+
+- Follow approved requirements and architecture. Keep changes proportionate
+  and compatible with the approved environments, browsers and Android PWA.
+- Assess error handling, offline behaviour, data integrity and regression risks.
+  Add or update relevant tests where appropriate.
+- Justify any significant change to the stack, dependencies or architectural
+  patterns and obtain approval before introducing it.
+
+## Data protection and environment safety
+
+- Follow approved storage (DL-3), synchronisation (DL-14), migration and
+  backup/recovery specifications. Check the linked architecture records and
+  confirm any missing decisions before changing affected behaviour.
+- Keep development, test and production separate. Protect real libraries and
+  production data. Use synthetic or appropriately isolated test data.
+- Never commit credentials, tokens, private library data or sensitive information.
+- Identify potentially destructive operations, explain affected data and
+  recovery options, and obtain explicit authorisation before proceeding.
+- Preserve recovery mechanisms. Plan and verify user-data restoration separately
+  from application rollback. Reverting code does not restore a library.
+
+## Git and release management
+
+- Respect the task's base branch and follow the approved branching and release
+  strategy. While DL-7 is being refined, follow explicit task instructions for
+  gaps and report unresolved questions. Do not invent permanent conventions.
+- Keep unrelated work separate. Include applicable Jira keys and requirement
+  IDs in change descriptions.
+- Obtain explicit authorisation before destructive Git operations, merging
+  into protected or production branches, deploying to production or creating
+  production releases.
+
+## Validation and testing
+
+- Select checks against the task's acceptance criteria. Inspect the current
+  checkout for applicable build, lint and test commands and run them where
+  available. Document only commands confirmed to exist and apply.
+- For documentation, check consistency, links and the complete diff against
+  the intended base. For the HTML, CSS and JavaScript PWA, exercise affected
+  flows in a browser and check offline reloads when caching changes.
+- Report observed results, including failures and checks omitted or blocked
+  with reasons. Never claim a pass without evidence. Distinguish implementation
+  completion from verification and owner acceptance.
+
+## Completion report
+
+Summarise the following where applicable.
+
+- Work completed, files created or changed, Jira keys and requirement IDs.
+- Validation performed, results and any checks that could not run and why.
+- Material assumptions, implementation decisions, limitations and remaining risks.
+- Blockers, unresolved questions and recommended follow-up.
+- Branch, commit and pull request details.
+
+Do not update Jira, change requirement maturity or declare a release ready
+without explicit authorisation.
