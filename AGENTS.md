@@ -81,14 +81,21 @@ GitHub is authoritative for code, detailed specifications and stable documentati
 
 ## Git and release management
 
-- Respect the task's base branch and follow the approved branching and release
-  strategy. While DL-7 is being refined, follow explicit task instructions for
-  gaps and report unresolved questions. Do not invent permanent conventions.
+- Follow [PROJECT_WORKFLOW.md](docs/PROJECT_WORKFLOW.md) sections 12–17
+  (DL-7). Verify the repository, explicit target branch and applicable rules.
+- Choose direct low-risk work on `release-2` or a temporary branch according
+  to approved scope, complexity and risk (section 13). Branch production
+  recovery from `main` and exclude unreleased development changes.
 - Keep unrelated work separate. Include applicable Jira keys and requirement
-  IDs in change descriptions.
-- Obtain explicit authorisation before destructive Git operations, merging
-  into protected or production branches, deploying to production or creating
-  production releases.
+  IDs in change descriptions. Report unresolved decisions, conflicts and
+  validation limitations.
+- Require explicit project-owner authorisation before every PR merge. Never
+  commit directly to `main`, force-push or delete either permanent branch.
+  Obtain explicit authorisation before destructive Git operations.
+- Never independently authorise production releases or rollbacks. Deploy,
+  create tags or publish releases only with explicit owner authorisation.
+  Treat data recovery as a separate, explicitly authorised operation
+  (sections 15 and 17.5–17.6).
 
 ## Validation and testing
 

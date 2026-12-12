@@ -80,6 +80,19 @@ GitHub is used for:
 - releases;
 - stable project documentation.
 
+**Repository documentation under [DL-7](https://myspace-a.atlassian.net/browse/DL-7)**
+
+- `docs/` contains active project documentation.
+- `docs/architecture/` contains architecture decisions and specifications.
+- `docs/reference/` holds historical and supporting material, including the
+  [R1 requirements](reference/r1/R1_REQUIREMENTS.md),
+  [development learnings](reference/DEVELOPMENT_LEARNINGS.md) and
+  [project history](reference/Digital%20Library%20%E2%80%94%20Project%20History%20and%20Reference.md).
+
+These references carry no authority over R2 requirements. R2 development starts
+from the R1 application code. Verify inherited behaviour against R2 requirements
+before counting it as verified for R2.
+
 ### 2.3 Production
 
 The current production application is deployed through GitHub Pages:
@@ -888,68 +901,75 @@ Where appropriate:
 
 # 12. Development Workflow
 
-Development should follow a controlled lifecycle.
+Define one approved work package, exclude unrelated changes and assess risk
+and complexity before selecting a development path under DL-7.
 
 ```text
-Requirement
-    │
-    ▼
-Architecture / Design
-    │
-    ▼
-Implementation planning
-    │
-    ▼
-Development branch
-    │
-    ▼
-Coding Agent
-    │
-    ▼
-Local checks
-    │
-    ▼
-Commit
-    │
-    ▼
-Pull Request
-    │
-    ▼
-Review
-    │
-    ▼
-Merge
-    │
-    ▼
-Test environment
-    │
-    ▼
-Acceptance testing
-    │
-    ▼
-Production release
+Approved requirement or task → design and planning → risk assessment
+  ├─ Simple, low risk → implement and check → commit directly to release-2
+  └─ Significant or risky → temporary branch from latest release-2
+       → implement, check and commit → preview and PR review
+       → owner-authorised merge into release-2
+Both paths → stable Test deployment → testing and acceptance → section 17
 ```
 
-No unrelated changes should be introduced into a feature branch.
-
-Each build should have a clearly defined scope.
+Direct work is optional for low-risk changes. Apply the checks relevant to
+the scope. Production recovery follows the separate path in section 17.5.
 
 ---
 
 # 13. Git and GitHub Workflow
 
-The exact branching model may vary by project, but the following principles apply:
+Keep commits understandable and documentation alongside the project. Use
+Jira for project management and keep releases identifiable and reproducible
+from GitHub.
 
-- protect the production/stable branch;
-- use branches for development work;
-- keep commits understandable;
-- use pull requests where appropriate;
-- review changes before merging;
-- use tags/releases to identify important released versions;
-- maintain documentation alongside the project;
-- do not use GitHub history as a substitute for Jira project management.
+## 13.1 Branching strategy
 
-A release should be identifiable and reproducible from GitHub.
+Retain both permanent branches. `main` serves Production and keeps R1 until
+the authorised R2 release. `release-2` is the permanent R2 development branch.
+
+Simple documentation updates, minor UI changes and straightforward bug fixes
+may go directly to `release-2` when low risk. Use temporary branches for
+significant or risky changes, including major features, database structure,
+synchronisation, backup and experimental development.
+
+## 13.2 Temporary branches
+
+- Explicitly identify the target branch in each Codex task.
+- Start temporary R2 branches from the latest `release-2`. For production recovery only,
+  branch from `main` and exclude unreleased development changes.
+- Use `<prefix>/<Jira-ID>-<short-description>` with `feature/`, `fix/`,
+  `docs/` or `experiment/`, for example `feature/DL-25-backup`.
+- Normally keep one active temporary working branch. Delete it after confirming
+  a successful merge and, for recovery, successful recovery validation.
+  Never delete unmerged work without explicit authorisation.
+
+## 13.3 Pull requests and merges
+
+Merge approved temporary development work into `release-2` by pull request (PR).
+All changes to `main` require a PR. Codex may implement, validate technically
+and report. ChatGPT and/or the project owner review against approved requirements.
+No second human reviewer is mandatory.
+
+Before **every** PR merge, confirm approved scope, relevant checks and tests,
+absence of unrelated changes, disclosure of limitations and risks, and explicit
+project-owner authorisation for that merge.
+
+## 13.4 Branch protection
+
+Both inspected rulesets are active, have no bypass actors and prohibit force
+pushes and deletion.
+
+- [Main ruleset](https://github.com/myspace-a/Digital_Library/rules/29370000)
+  prohibits direct commits and requires a PR with zero mandatory reviewer
+  approvals. Extra approval applies to unattributed changes. Review that
+  setting if it impedes the solo owner.
+- [Release-2 ruleset](https://github.com/myspace-a/Digital_Library/rules/29370053)
+  allows direct commits. The low-risk limit, PRs for temporary branch merges
+  and explicit owner authorisation are procedural requirements.
+
+Live push and merge protection tests remain outstanding.
 
 ---
 
@@ -999,21 +1019,34 @@ The current Digital Library R2 environment strategy, approved under Jira decisio
 | Test | Cloudflare Pages | Deployment and testing before production |
 | Production | GitHub Pages | Live application used with real library data |
 
-**Environment URLs:**
+**Deployment configuration recorded under DL-7 on 12 December 2026**
 
-- Test: https://digital-library-d19.pages.dev/
-- Production: https://myspace-a.github.io/Digital_Library/
+- [Stable Test](https://digital-library-d19.pages.dev/) is public, with optional
+  PWA installation. Cloudflare Pages automatically deploys `release-2` from
+  `myspace-a/Digital_Library`. Its “production” label identifies the primary
+  deployment for project Test. Build watch paths include all files, so
+  documentation-only deployments are expected and acceptable.
+- Cloudflare creates separate previews for temporary branches. All non-primary
+  branches, including `main`, are eligible. Cloudflare Access protects previews
+  by configuration. This leaves stable Test and Production sources unchanged.
+- [Production](https://myspace-a.github.io/Digital_Library/) remains on GitHub
+  Pages. An authorised merge into `main` triggers “Pages build and deployment”
+  using “Deploy from a branch” and `/ (root)`. Changes to `release-2` do not
+  publish to Production.
 
-The test environment is publicly accessible. Installing it as a PWA is optional.
+The configuration and latest Cloudflare deployment commit were verified on
+that date. GitHub Pages configuration inspection did not execute or validate
+a new production deployment. No configuration change is required.
 
-**Operating principles:**
+Use test data only on Test and previews. Neither may modify production
+synchronisation or backup files. Investigate deployment failures before
+dependent work proceeds. Test changes before promotion. Reconsider hosting
+providers only through an explicit decision preserving environment separation.
 
-- New changes are developed before being deployed to Test.
-- Changes must be tested before promotion to Production.
-- Production remains on GitHub Pages until the R2 release strategy establishes otherwise.
-- Test and Production must be treated as separate environments.
-- Production data must be protected from development and testing activities.
-- Hosting-provider choices may be reconsidered through an explicit project decision; the logical separation of environments should remain.
+**Outstanding checks** include independent functional validation of stable
+Test routing and preview authentication, functional preview testing on the
+first temporary feature branch, and confirmation of Test/Production cloud
+data isolation before synchronisation or backup tests.
 
 ---
 
@@ -1037,6 +1070,12 @@ The workflow must avoid assumptions such as:
 > "The application works, therefore the data is safe."
 
 Application functionality and data safety are separate concerns.
+
+Application rollback restores code. Data recovery separately restores or
+converts library records and requires explicit authorisation. Follow the
+[DL-4 migration strategy](architecture/Data%20Migration%20strategy.md) and
+[DL-5 backup and recovery strategy](architecture/Back%20up%20strategy.md).
+See section 17.5 for compatibility checks.
 
 ---
 
@@ -1062,48 +1101,157 @@ Testing should cover, where applicable:
 
 A feature is not complete merely because the implementation compiles or appears to work during development.
 
+Track implementation completion, deployment success and requirement verification
+separately. Verify behaviour against acceptance criteria. Exercise previews
+and check isolation as specified in section 14.1. After production deployment
+or recovery, confirm the served version in the browser and installed PWA,
+essential functions and data integrity. Rehearse rollback safely with test
+data before the first R2 production release. That rehearsal and R1/R2 data
+compatibility assessment remain outstanding.
+
 ---
 
 # 17. Release Workflow
 
-A release should follow:
+[DL-7](https://myspace-a.atlassian.net/browse/DL-7) governs release and recovery.
+Use the unchecked templates below for each applicable operation.
 
-```text
-Implementation complete
-        │
-        ▼
-Developer testing
-        │
-        ▼
-QA / acceptance testing
-        │
-        ▼
-Known bugs reviewed
-        │
-        ▼
-Documentation updated
-        │
-        ▼
-Release candidate
-        │
-        ▼
-Production deployment
-        │
-        ▼
-GitHub release/tag
-        │
-        ▼
-Post-release verification
+## 17.1 Production promotion
+
+Review known bugs and update documentation before selecting a candidate.
+Suspend new development during final validation. Identify the validated
+candidate commit and compare its application with the production PR. Promote
+directly from `release-2` to `main` through that authorised PR without an
+intermediate release branch. Successful Test deployment grants no authority
+to promote. Keep the process primarily manual. Technical checks may be
+automated. The owner may explicitly delegate merge execution and tag or
+release creation.
+
+## 17.2 Versioning
+
+Preserve GitHub Release 1 and its tag `v1.0` unchanged. On 12 December 2026,
+the tag and `main` both identified `e83cc46ac361cdcecac81a3f5673e47e50468453`.
+While Production remains unchanged, no extra R1 tag or permanent R1 maintenance
+branch is needed. Reconfirm the last stable version before R2 promotion.
+
+Start R2 Production at `v2.0.0`. Use `vMAJOR.MINOR.PATCH` for major or
+incompatible changes, compatible new functionality and compatible fixes,
+respectively. Identify Test deployments by GitHub commit without requiring
+individual Test tags.
+
+## 17.3 Release checklist
+
+All applicable checks are mandatory. Migration steps apply only when required.
+If a check fails, stop until resolved or the approved rollback is executed.
+
+### Phase 1 — Release readiness
+
+- [ ] Verify all requirements included in the release.
+- [ ] Temporarily suspend new development.
+- [ ] Complete final application testing on Cloudflare.
+- [ ] Test applicable migration, backup and recovery procedures using test data.
+- [ ] Identify the approved release candidate commit.
+
+### Phase 2 — Production preparation
+
+- [ ] Confirm the last stable production version is tagged.
+- [ ] Export and safeguard existing library data.
+- [ ] Prepare applicable migration and rollback procedures.
+- [ ] Review the production pull request against the validated release candidate.
+- [ ] Obtain explicit project-owner authorization.
+
+### Phase 3 — Deployment
+
+- [ ] Merge the authorized pull request into "main".
+- [ ] Confirm successful GitHub Pages deployment.
+- [ ] Confirm the correct application version is served, including when opening the installed PWA.
+
+### Phase 4 — Production validation
+
+- [ ] Perform essential application checks.
+- [ ] Perform controlled data migration where required under DL-4.
+- [ ] Validate data integrity and essential functionality.
+- [ ] Create the production version tag and GitHub Release for the deployed commit.
+- [ ] Confirm release completion and resume development.
+
+## 17.4 Release documentation
+
+Jira tracks release planning, scope, requirement verification and execution.
+GitHub holds the reusable checklist, detailed requirements, architecture,
+released code and release notes. Record scope, test status, known limitations
+and data considerations for each important release. Each successful production release requires
+a version tag and associated GitHub Release. Codex may draft notes. Obtain
+owner approval before publication. Omit inapplicable template sections.
+
+```markdown
+# Release <version>
+## Release overview
+## New functionality and improvements
+## Bug fixes
+## Data migration and compatibility
+## Known limitations
+## Backup and recovery references
+## Jira and GitHub references
 ```
 
-For important releases, the release record should identify:
+## 17.5 Recovery strategy
 
-- version;
-- included requirements/features;
-- resolved bugs;
-- known limitations;
-- migration/data considerations;
-- test status.
+The owner selects and authorises recovery. Never roll back or restore data
+automatically. Weigh severity, data integrity risk, workarounds, time to a
+safe fix and previous-version compatibility. No fixed recovery times or
+severity classes are required. Prefer fixing forward for non-critical issues.
+Consider rollback for serious defects when a timely safe fix is impractical.
+Once the new application is operational and data has evolved, prefer a safe
+fix forward even for serious defects whenever feasible.
+
+**Protect data first.** Stop affected operations, including synchronisation
+where needed. Safeguard the latest library by export or independent backup
+where safely possible. Preserve new and edited records. The pre-migration
+dataset alone may be insufficient. Check the previous version against current
+local and cloud data. Retain compatible data. If compatibility is uncertain
+or fails, stop and assess fixing forward or a separate recovery or conversion
+procedure under section 15. Obtain explicit authorisation before restoring,
+deleting or converting data.
+
+Restore stable code through a recovery PR from a temporary branch based on
+`main`, excluding unreleased work. Preserve history, protections and all tags,
+including the faulty release tag. Never force-push `main` or switch the Pages
+deployment branch. Do not automatically merge recovery into `release-2`.
+Resume normal operations only after successful recovery validation.
+
+## 17.6 Rollback checklist
+
+Complete all mandatory phases for an authorised rollback.
+
+### Phase 1 — Assessment
+
+- [ ] Record the production defect in Jira.
+- [ ] Stop affected operations where necessary.
+- [ ] Assess rollback versus fix forward.
+- [ ] Identify the last stable application version.
+
+### Phase 2 — Safety and preparation
+
+- [ ] Safeguard the latest available library data.
+- [ ] Validate data compatibility.
+- [ ] Prepare a temporary recovery branch from "main".
+- [ ] Restore the previous stable application code on the recovery branch.
+- [ ] Validate the restored application in a safe preview environment using test data.
+- [ ] Review the recovery pull request and obtain explicit authorization.
+
+### Phase 3 — Rollback execution
+
+- [ ] Merge the authorized recovery pull request into "main".
+- [ ] Confirm successful GitHub Pages deployment.
+- [ ] Confirm the correct application version is served, including the installed PWA.
+
+### Phase 4 — Recovery validation
+
+- [ ] Validate essential application functionality.
+- [ ] Validate library data integrity.
+- [ ] Record the rollback outcome in Jira and GitHub release documentation.
+- [ ] Assess implications for "release-2" and subsequent development.
+- [ ] Delete the temporary recovery branch after confirming successful recovery.
 
 ---
 
