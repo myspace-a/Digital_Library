@@ -1,7 +1,7 @@
 # Digital Library --- Learnings & Retrospective
 
 **Document status:** Initial baseline\
-**Last updated:** 2026-12-12\
+**Last updated:** 2026-12-13\
 **Purpose:** Capture project learnings, reflect on what worked and what
 did not, and build a reusable approach for future AI-assisted software
 projects.
@@ -80,6 +80,48 @@ conversation.
 
 **Classification:** Reusable.
 
+**Learning:** Check which repository operations each AI tool can perform
+before assigning analysis and execution.
+
+During Codex Cloud adoption, the project owner confirmed that ChatGPT
+could read repository content through its GitHub integration. GitHub
+access did not guarantee write permission. An attempted write was
+rejected, and Codex Cloud subsequently updated project documentation.
+
+**Practical implications:**
+
+-   Use ChatGPT for analysis, requirements refinement, decision
+    discussions and review. Use an authorized coding agent for
+    controlled repository changes.
+-   Check actual permissions against the operation each task requires.
+    Keep significant decisions, merges and production releases under
+    project-owner control.
+
+**Potential methodology improvement:** Define each tool's role and
+verify its capabilities before designing the workflow.
+
+**Classification:** Reusable.
+
+**Learning:** Make each ChatGPT-to-Codex handover self-contained.
+The receiving agent may have no access to earlier conversations or
+unrelated tasks.
+
+**Practical implications:**
+
+-   Recommend a new task or a follow-up. Supply a meaningful title,
+    relevant Jira keys and requirement IDs, the objective, repository
+    and target branch.
+-   Reference approved requirements, decisions and relevant documents.
+    Describe the scope, constraints, dependencies and acceptance criteria.
+-   Specify validation, delivery and completion report expectations.
+    Refer to [AGENTS.md](../AGENTS.md) for standing instructions.
+
+**Potential methodology improvement:** Treat the execution prompt as a
+deliverable. Check whether an agent could act on it using only the
+prompt and the sources it identifies.
+
+**Classification:** Reusable.
+
 ### 3.2 Documentation as a source of truth
 
 **Learning:** Project documentation should be maintained in a stable,
@@ -95,6 +137,27 @@ Update documentation when decisions or project structure change. - Avoid
 leaving obsolete documents or conflicting versions where they can
 mislead future work. - Treat chat summaries as working context, not
 automatically as the authoritative specification.
+
+**Classification:** Reusable.
+
+**Learning:** Maintain each AI instruction where it applies.
+
+As ChatGPT Project instructions approached the character limit, we
+kept high-level responsibilities and references there, documented
+operating procedures in [PROJECT_WORKFLOW.md](PROJECT_WORKFLOW.md)
+and used [AGENTS.md](../AGENTS.md) for persistent execution instructions.
+
+**Practical implications:**
+
+-   Keep Project instructions concise. Change procedures in their
+    version-controlled source and link to authoritative requirements
+    and architecture documents instead of copying them into prompts.
+-   Explicitly ask the tool to consult the relevant sources. A reference
+    alone does not establish that the tool retrieved or followed them.
+
+**Potential methodology improvement:** Separate high-level guidance,
+project procedures and repository instructions from the details that
+belong only in a task prompt.
 
 **Classification:** Reusable.
 
@@ -143,6 +206,34 @@ Consider what each additional review step protects.
 
 **Classification:** Reusable.
 
+**Learning:** A Codex environment, task, Jira issue, ChatGPT
+conversation and Git branch serve different purposes. They need no
+one-to-one mapping.
+
+One early Codex Cloud task covered creating AGENTS.md, reorganizing
+historical references, moving another historical document and updating
+this retrospective. In hindsight, three work packages would have made
+sense, with the extra move as a follow-up to the reorganization.
+We found no evidence that grouping the work caused a repository defect.
+
+**Practical implications:**
+
+-   Default to one dedicated Codex Cloud environment per project. Add
+    another only for distinct technical, dependency or security needs.
+-   Use one task per independently reviewable work package. Keep related
+    corrections, refinements and approved extensions together. Separate
+    independent deliverables or work needing different review controls.
+-   Identify earlier tasks and merges the work depends on. Choose branches
+    and review controls by complexity and risk, independently of task count.
+
+**Potential methodology improvement:** Review future tasks against
+section 4.4 of [PROJECT_WORKFLOW.md](PROJECT_WORKFLOW.md). Check whether
+reviewers can assess each deliverable without losing context or adding
+unnecessary administration by splitting related work.
+
+**Classification:** Reusable. Review effectiveness through further
+practical experience.
+
 ### 3.5 Testing and quality assurance
 
 **Learning:** Testing should be planned as part of feature delivery, not
@@ -154,6 +245,30 @@ Test the changed feature and relevant existing functionality (regression
 testing). - Include realistic user workflows, not only isolated
 technical checks. - Record known limitations and issues that were not
 introduced by the current change.
+
+**Classification:** Reusable.
+
+**Learning:** Distinguish an agent's completion report from independent
+verification.
+
+After Codex updated PROJECT_WORKFLOW.md, ChatGPT retrieved the file
+from GitHub and checked the relevant sections against the request.
+This confirmed the expected edits. Reading one file could not establish
+whether unrelated files had also changed.
+
+**Practical implications:**
+
+-   Compare the result with the instructions and acceptance criteria.
+    Inspect the changed files and full Git diff where available. Scale
+    review effort to complexity and risk.
+-   Separate tests reported by the agent from independently confirmed
+    results. Record limits on the review, omissions, unrelated changes
+    and remaining risks.
+-   Track implementation completion, acceptance and requirement
+    verification separately.
+
+**Potential methodology improvement:** State what each review checked,
+which evidence supports its conclusions and what remains unverified.
 
 **Classification:** Reusable.
 
@@ -317,6 +432,9 @@ As the project progresses, revisit these questions:
 Add new lessons to this register as they are discussed. Use a stable
 identifier so a lesson can be referenced in later discussions.
 
+**Source for L-011 through L-015:** Codex Cloud adoption and AI workflow
+refinement.
+
   -----------------------------------------------------------------------------------
   ID             Topic           Learning             Classification   Status
   -------------- --------------- -------------------- ---------------- --------------
@@ -372,6 +490,26 @@ Separate environment strategy from hosting-provider selection. Consider using Cl
                                  coordinate both
                                  (DL-7).
 
+  L-011          AI tools        Verify access for    Reusable         Initial
+                                 each operation.
+
+  L-012          Codex tasks     Group work by        Reusable         Initial
+                                 reviewable outcome.
+                                 Revisit task size
+                                 with experience.
+
+  L-013          AI handover     Make execution       Reusable         Initial
+                                 prompts independent
+                                 of chat history.
+
+  L-014          AI guidance     Maintain each        Reusable         Initial
+                                 instruction at the
+                                 appropriate level.
+
+  L-015          Verification    Distinguish agent    Reusable         Initial
+                                 reports from
+                                 independent checks.
+
   -----------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
@@ -386,6 +524,11 @@ a row to the learning register. - Record any follow-up action and its
 destination (for example, a Jira issue or project decision). - Keep
 project-specific implementation details in the appropriate project
 documentation rather than duplicating the full specification here.
+
+**Follow-up:** Continue capturing project lessons here. Periodically
+review L-011 through L-015 for possible incorporation into the AI
+Development Playbook. Recording a reusable lesson here does not
+formally adopt it as methodology.
 
 **Current status:** Initial baseline created. Further lessons and
 retrospective findings are expected as Digital Library development
