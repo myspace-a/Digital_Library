@@ -288,6 +288,7 @@ ChatGPT is used for:
 - problem solving;
 - decision analysis;
 - review of implementation approaches;
+- preparation of Codex execution prompts (section 4.4);
 - test planning;
 - interpretation of errors;
 - project-management coaching;
@@ -299,11 +300,11 @@ Important conclusions reached in ChatGPT should be transferred to Jira or GitHub
 
 ---
 
-## 4.4 Coding Agent / Codex CLI
+## 4.4 Coding Agent / Codex Cloud and CLI
 
 ### Objective
 
-The coding agent is used for **implementation and repository changes**.
+Use Codex Cloud and Codex CLI for **controlled implementation and repository changes**, including documentation and application development.
 
 ### Scope
 
@@ -317,6 +318,62 @@ The coding agent may:
 - prepare commits or branches according to the project workflow.
 
 The coding agent should not independently redefine product requirements or make significant architectural decisions without those decisions being reviewed.
+
+### Codex environment management
+
+Use one dedicated Codex Cloud environment for Digital Library by default.
+Reuse it for documentation, implementation, bug fixes and technical testing.
+Create additional environments only when different technical, dependency or
+security requirements justify them.
+
+Codex working environments are workspaces for repository changes. The
+application's Development, Test and Production environments have separate
+roles (section 14). Explicitly identify the intended base branch for each task.
+
+### Codex task management
+
+When preparing execution prompts, ChatGPT should organise work into coherent,
+independently reviewable work packages. Recommend a new Codex task or a
+follow-up in an existing task, suggest a title including the Jira key where
+applicable, and identify dependencies on earlier tasks and any required merges.
+
+- Continue the same task for corrections, refinements and related scope
+  extensions within the approved work package. Avoid unnecessary fragmentation.
+- Start separate tasks for independent objectives or deliverables and for
+  activities that need different branching or review strategies.
+- Normally start a new task once the previous work package is complete and
+  merged or committed directly to the target branch.
+
+One ChatGPT conversation or Jira issue may lead to several Codex tasks.
+A task does not automatically require a dedicated GitHub branch. Follow the
+branching and review strategy in section 13 (DL-7), taking account of the
+complexity and risk of the change.
+
+### ChatGPT-to-Codex handover
+
+ChatGPT analyses the work, supports decision discussions, refines requirements
+and prepares execution prompts. Codex carries out approved repository changes
+and performs appropriate technical validation.
+
+Make each new task prompt self-contained. Do not assume Codex can access
+previous ChatGPT conversations or unrelated Codex tasks. Include the following
+where applicable.
+
+- Suggested title and task objective
+- Repository and target base branch
+- Jira keys and requirement IDs
+- Approved decisions and requirements
+- Relevant existing documentation
+- Required changes and scope boundaries
+- Dependencies and prerequisites
+- Acceptance criteria
+- Validation and testing expectations
+- Expected delivery and completion report
+
+Refer to [AGENTS.md](../AGENTS.md) and authoritative repository documentation
+for standing instructions instead of repeating them in every prompt. GitHub
+remains the permanent source of truth for repository changes and stable project
+documentation. Do not rely on Codex task history for permanent project knowledge.
 
 ---
 
@@ -377,7 +434,7 @@ Idea / Problem / Learning
    Implementation Plan
           │
           ▼
-     Coding Agent
+ Codex Cloud or CLI
           │
           ▼
        GitHub
@@ -651,13 +708,13 @@ Approved Requirement
 Build Chat
         │
         ▼
-Implementation instructions
+Execution prompt (section 4.4)
         │
         ▼
-Coding Agent
+Codex Cloud or CLI
         │
         ▼
-Code changes
+Repository changes
         │
         ▼
 Tests
@@ -1015,7 +1072,7 @@ The current Digital Library R2 environment strategy, approved under Jira decisio
 
 | Environment | Selected approach | Purpose |
 |---|---|---|
-| Development | Codex CLI / ChatGPT | Development and implementation |
+| Development | Codex Cloud / Codex CLI / ChatGPT | Development and implementation |
 | Test | Cloudflare Pages | Deployment and testing before production |
 | Production | GitHub Pages | Live application used with real library data |
 
@@ -1377,7 +1434,7 @@ For day-to-day work, the workflow can be simplified to:
                       │
                       ▼
              ┌──────────────────┐
-             │ Coding Agent     │
+             │ Codex Cloud/CLI  │
              │ Implement        │
              │ Test / Inspect   │
              └────────┬─────────┘
