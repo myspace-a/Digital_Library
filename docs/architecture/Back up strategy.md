@@ -90,7 +90,7 @@ Automatic backup protection is required before:
 - Bulk deletion or deletion of a substantial part of the library.
 - Other operations that could replace or remove a substantial part of the library.
 
-**Restoration is a special case:** it uses a protective Excel export rather than a cloud backup before replacing the current library.
+**Restoration is a special case:** it uses a protective Excel export rather than a cloud backup before replacing an existing library. Only recovery into a separate, verified-empty destination may skip that export (see §9.3).
 
 ### 4.4 Definition of bulk deletion
 
@@ -183,15 +183,15 @@ In the last case:
 3. Allow the user to select a backup.
 4. Check application-version compatibility.
 5. Validate the selected backup.
-6. Export the current library to an Excel file.
-7. Verify that the protective Excel export completed successfully.
-8. Ask the user for explicit confirmation to replace the current library.
+6. Before replacing an existing library, export it to an Excel file. The only exception is recovery into a separate, verified-empty destination (see §9.3).
+7. When the export is required, verify that it completed successfully.
+8. Ask the user for explicit confirmation before restoring.
 9. Restore the selected backup.
 10. Report the restoration result.
 
 ### 9.2 Restoration safeguards
 
-- If the protective Excel export fails, restoration must stop.
+- If the required protective Excel export fails, stop in-place restoration. Do not treat an unreadable library as empty.
 - The current library must remain unchanged if restoration cannot proceed.
 - Restoration replaces the complete dataset; it does not merge records.
 - Restoration must not create a cloud backup.
@@ -200,6 +200,18 @@ In the last case:
 - If the selected backup is incompatible or invalid, the current library must remain untouched.
 
 The protective Excel export is a separate, user-managed recovery copy. It must not be uploaded automatically to a backup provider.
+
+### 9.3 Recovery when the local library is unreadable
+
+This exception is defined in [DL-5](https://myspace-a.atlassian.net/browse/DL-5), approved amendment of 13 December 2026. See [RQ-063](https://myspace-a.atlassian.net/browse/DL-100), [RQ-066](https://myspace-a.atlassian.net/browse/DL-103), and [RQ-193](https://myspace-a.atlassian.net/browse/DL-230).
+
+If Digital Library cannot read the local library, it must report the problem, block synchronization from the affected library, and leave the original local data untouched. An unreadable library must never be treated as empty.
+
+With explicit user confirmation, Digital Library may restore a validated native backup into a separate destination verified to be empty, without first exporting that empty destination to Excel. The backup must have been created by the same Digital Library application version that performs the restore. A separate destination may be used in the same browser if supported, or in a different browser or on another device. If the destination cannot be verified as empty, do not use this exception.
+
+Restoration must be all-or-nothing. If it fails or is interrupted, report the failure and leave the original library and backup untouched, without leaving a partial library in the destination. After a successful restore, the user must verify the recovered library and explicitly choose whether to enable synchronization for it. Do not reconnect synchronization automatically.
+
+This exception applies to native restoration only. It does not change the safeguards for synchronization, import, or deletion.
 
 ## 10. Provider disconnection and deletion
 
@@ -297,7 +309,7 @@ The core principles are:
 - Independent provider histories.
 - Explicit reporting and handling of provider failures.
 - Private provider-managed storage security.
-- Protective Excel export before restoration.
+- Protective Excel export before replacing an existing library; a narrow exception applies to recovery into a separate, verified-empty destination.
 - User control over backup management and deletion.
 - No scheduled backups, incremental backups or application-level encryption.
 
