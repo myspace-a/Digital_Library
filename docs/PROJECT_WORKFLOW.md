@@ -1173,6 +1173,27 @@ compatibility assessment remain outstanding.
 [DL-7](https://myspace-a.atlassian.net/browse/DL-7) governs release and recovery.
 Use the unchecked templates below for each applicable operation.
 
+## R2 Development and Release Strategy — DL-37
+
+The project owner approved [DL-37](https://myspace-a.atlassian.net/browse/DL-37)
+Decision 4 on 20 December 2026. Develop R2 progressively on `release-2` and
+validate each increment in Cloudflare Pages Test under
+[DL-2](https://myspace-a.atlassian.net/browse/DL-2) and
+[DL-7](https://myspace-a.atlassian.net/browse/DL-7). Keep R1 live on GitHub
+Pages Production throughout development. There are no intermediate production
+releases.
+
+- **Scenario A (144 requirements)** is the internal milestone for developing
+  and validating the foundation of R2. It stays in Test.
+- **Scenario B (155 requirements)** is the only approved R2 production scope.
+  Progressively implement and validate the 11 additional requirements. Deliver
+  one production release only after final acceptance testing succeeds and the
+  project owner explicitly authorises release under sections 17.1–17.3.
+- **Scenario C** contains enhancements to consider individually after R2.
+  No R3 scope or future release commitment has been approved.
+
+DL-37 Decision 6 will define the detailed development roadmap.
+
 ## 17.1 Production promotion
 
 Review known bugs and update documentation before selecting a candidate.

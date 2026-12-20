@@ -22,16 +22,20 @@ The implementation should avoid unnecessary complexity. Full backups and familia
 - No centrally managed backup infrastructure or shared project account is required.
 - Backup storage must be independent of the Cloudflare account and resources used to deploy the Digital Library application.
 
-### 2.2 Supported provider options
+### 2.2 Provider scope for Release 2
 
-The intended provider options are:
+On 20 December 2026 the project owner approved the [DL-5](https://myspace-a.atlassian.net/browse/DL-5) delivery amendment under [DL-37](https://myspace-a.atlassian.net/browse/DL-37) Decision 4 (SR-01). The amendment changes delivery timing only.
 
-- **Google Drive:** simpler connection experience for ordinary users, subject to confirmation that the intended automatic backup integration is permitted by Google's policies.
-- **Cloudflare R2:** an advanced option for technically experienced users. Initial setup may require the user to create their own storage resources and configure a Worker.
+Release 2 must support **one primary backup provider**. Google Drive is the candidate, subject to technical feasibility, including Google's policies on automatic backups (§14). The core backup process must remain provider-independent so that other providers can be integrated without redesigning it.
 
-The application must remain provider-independent, allowing different storage providers to be integrated without redesigning the core backup process.
+Two Scenario C enhancements are deferred beyond R2, with no commitment to a future release.
 
-### 2.3 Multiple providers
+- **RQ-052 — Cloudflare R2 as an advanced backup provider.** Onboarding and testing are deferred. Technically experienced users might need to create their own storage resources and configure a Worker.
+- **RQ-053 — Multiple active backup providers and independent provider histories.** All functionality specific to multiple providers is deferred, including the rules in §2.3 and the partial failure rules in §8.1.
+
+### 2.3 Multiple providers (deferred under RQ-053)
+
+If approved for a future release, the following rules apply.
 
 - Users may activate more than one backup provider.
 - Each backup is sent to every active provider.
@@ -73,7 +77,7 @@ Restoration is supported **only within the same Digital Library application vers
 - No daily or weekly scheduled backups.
 - No automatic backup after ordinary individual record changes.
 - Automatic backups are created immediately before agreed risky operations.
-- Automatic backups are sent to all eligible active providers.
+- Automatic backups are sent to the primary provider when eligible (§8.3).
 
 ### 4.2 Manual backups
 
@@ -107,10 +111,10 @@ Exact numerical thresholds will be defined later, once the R2 data model and use
 
 ## 5. Backup retention
 
-- Retain the five most recent valid backups **per provider**.
+- Retain the five most recent valid backups for the primary provider.
 - Manual and automatic backups both count towards the five.
 - Failed backups do not count as valid backups.
-- Each provider maintains its own independent retention history.
+- If RQ-053 is delivered later, apply this limit independently to each provider.
 - A new backup must be successfully created and validated before an older backup is deleted.
 - A failed backup must never cause an older valid backup to be deleted.
 - Automatic retention must not remove the last valid backup when a newer backup has not been validated.
@@ -138,13 +142,15 @@ A separate user-accessible restoration test may be considered. A full restoratio
 
 ## 8. Provider failures and availability
 
-### 8.1 Partial failure
+### 8.1 Backup failures
 
-When multiple providers are configured:
+Users must be able to retry a failed backup.
+
+The following partial failure rules apply only if multiple providers are supported in future (RQ-053).
 
 - The result of each provider's backup operation must be reported separately.
 - A successful upload to one provider and a failed upload to another must be reported as a partial success, not a complete success.
-- The user must be able to retry a failed backup.
+- If at least one eligible provider succeeds and another fails, the risky operation may proceed with a warning identifying the failed provider.
 - Other working providers must continue operating.
 
 ### 8.2 Suspension of automatic backups
@@ -153,7 +159,7 @@ If a provider becomes unavailable, refuses an upload or reaches its storage quot
 
 - Automatic backups to that provider are suspended.
 - The user is informed of the problem.
-- Automatic backups to other working providers continue.
+- Under deferred RQ-053, automatic backups to other working providers would continue.
 - Automatic backups to the affected provider resume only after a successful manual backup to that provider.
 - Existing valid backups are never deleted to make room automatically.
 
@@ -161,14 +167,10 @@ The same rules apply to technical errors that prevent a provider from accepting 
 
 ### 8.3 Risky operations when backup providers fail
 
-- If all eligible providers successfully create and validate the required backup, the risky operation may proceed.
-- If at least one provider succeeds, the operation may proceed with a warning identifying the failed provider.
-- If all providers fail, or no provider is configured, the operation must stop.
-- A provider whose automatic backups are suspended because of an unresolved availability or upload problem is not an eligible provider for the operation.
+A provider whose automatic backups are suspended because of an unresolved availability or upload problem is ineligible. In R2, the operation may proceed normally only if the eligible primary provider successfully creates and validates the required backup.
 
-If all configured providers are unavailable or suspended, the operation must stop and use the manual Excel export fallback.
+If no eligible provider succeeds, stop the operation. This includes failed creation or validation and an absent, unavailable or suspended provider. To proceed, complete all of the following steps.
 
-In the last case:
 1. Digital Library asks the user to perform a manual Excel export.
 2. The application verifies that the export completed successfully.
 3. It asks the user for explicit approval before proceeding.
@@ -178,7 +180,7 @@ In the last case:
 
 ### 9.1 Restoration process
 
-1. Display available backups from connected providers.
+1. Display available backups from the connected provider.
 2. Show relevant information, including date, provider and validation status.
 3. Allow the user to select a backup.
 4. Check application-version compatibility.
@@ -186,7 +188,7 @@ In the last case:
 6. Before replacing an existing library, export it to an Excel file. The only exception is recovery into a separate, verified-empty destination (see §9.3).
 7. When the export is required, verify that it completed successfully.
 8. Ask the user for explicit confirmation before restoring.
-9. Restore the selected backup.
+9. Restore the selected backup atomically. Failure or interruption must leave no partial library.
 10. Report the restoration result.
 
 ### 9.2 Restoration safeguards
@@ -200,6 +202,8 @@ In the last case:
 - If the selected backup is incompatible or invalid, the current library must remain untouched.
 
 The protective Excel export is a separate, user-managed recovery copy. It must not be uploaded automatically to a backup provider.
+
+Demonstrate that users can retrieve their backups independently of the original installation and run a compatible recovery application of the same version. Verify the full recovery process on a second device as well.
 
 ### 9.3 Recovery when the local library is unreadable
 
@@ -219,7 +223,7 @@ Disconnecting a provider:
 
 - Stops future backups to that provider.
 - Does not delete existing backup files.
-- Does not affect backups stored with other providers.
+- Leaves backups with other providers untouched if deferred RQ-053 is later implemented.
 - Must allow the user to reconnect the same account later and regain access to its existing backup history, where supported by the provider.
 
 Users must be able to:
@@ -235,25 +239,25 @@ Digital Library must provide a dedicated Backup Management section.
 
 Minimum functionality:
 
-- View configured providers and their connection status.
-- View the latest backup date and result for each provider.
-- Inspect the five retained backups for each provider.
+- View the configured provider and its connection status.
+- View the latest backup date and result for that provider.
+- Inspect the five retained backups for that provider.
 - View backup validation status.
 - See whether automatic backups are active or suspended.
 - Create a manual backup.
 - Restore a backup.
 - Download a backup.
 - Delete individual backups or all backups belonging to a provider.
-- Connect and disconnect providers.
+- Connect and disconnect the provider.
 
-The interface must clearly communicate partial failures, suspended automatic backups and required user actions.
+The interface must clearly communicate backup failures, suspended automatic backups and required user actions.
 
 ## 12. Initial setup
 
 - Cloud backup is optional during initial application setup.
 - Users may start using Digital Library without configuring a backup provider.
 - Manual Excel export remains available.
-- Users can configure one or more providers later.
+- Users can configure the primary provider later.
 - The application must clearly indicate when cloud backups are not configured or active.
 
 ## 13. Technical constraints and dependencies
@@ -270,17 +274,19 @@ DL-5 defines backup protection around these operations; it does not redesign the
 
 ## 14. Open technical feasibility questions
 
-The following questions remain open and must be investigated before implementation choices are finalised:
+Investigate each open question before finalising the relevant implementation. The deferred Cloudflare R2 question does not block Release 2.
 
 1. **Google Drive:** Does Google's current API policy permit the intended automatic backup integration, and what permissions and consent are required?
-2. **Cloudflare R2:** What is the simplest secure architecture for each user to own and manage their own R2 storage and Worker?
+2. **Cloudflare R2 (deferred with RQ-052):** What is the simplest secure architecture for each user to own and manage their own R2 storage and Worker?
 3. **Provider authentication:** How can credentials and access permissions be managed securely without exposing permanent secrets in the PWA?
-4. **Provider capabilities:** Can each provider support the required file listing, download, upload, deletion and retention operations?
-5. **Provider onboarding:** What setup instructions and user experience are required for each provider?
+4. **Provider capabilities:** Can the proposed primary provider support the required file listing, download, upload, deletion and retention operations?
+5. **Provider onboarding:** What setup instructions and user experience are required for the primary provider?
 
 These are technical feasibility checks, not approved changes to the requirements.
 
 ## 15. Items deliberately deferred
+
+RQ-052 and RQ-053 are deferred beyond R2 (§2.2).
 
 The following are not decided in DL-5:
 
@@ -303,10 +309,10 @@ Digital Library R2 will use a user-owned, provider-independent backup architectu
 The core principles are:
 
 - Complete, independently restorable native backups.
-- Optional multiple cloud providers.
-- Five valid backups retained per provider.
+- One optional primary backup provider, with Google Drive subject to feasibility.
+- The five most recent valid backups, with validation before retention deletion.
 - Automatic backups before risky operations, plus manual backups on demand.
-- Independent provider histories.
+- Backup history independent of synchronisation.
 - Explicit reporting and handling of provider failures.
 - Private provider-managed storage security.
 - Protective Excel export before replacing an existing library; a narrow exception applies to recovery into a separate, verified-empty destination.
