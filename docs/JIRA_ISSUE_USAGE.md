@@ -70,7 +70,7 @@ Decision ── Relates to relevant project issue(s), when useful
 | **Requirement ID** | Required. Unique ID in the `RQ-###` sequence. |
 | **Fix Version/s** | Target release: R1, R2 or R3, when known. Leave blank when no target release has been assigned. |
 | **Maturity** | Select Not Implemented, Implemented or Verified. |
-| **GitHub Specification** | Optional link/reference to the detailed requirement in GitHub. |
+| **GitHub Specification** | After publication and separate owner authorisation, link to the permanent section anchor in the Feature file on `release-2` (for example, `#rq-001`). |
 | **Description** | Optional in Jira. The detailed, authoritative requirement text is maintained in the GitHub requirements document. |
 
 Do not use a separate Origin field to distinguish R1 requirements from new requirements. Use the target release and maturity to track the relevant delivery context. An R1 requirement being implemented does not automatically mean it is implemented or verified for R2.
@@ -192,19 +192,18 @@ Requirement status, Requirement maturity, and Task/Bug status must not be confus
 | Information | System of record |
 |---|---|
 | Issue tracking, relationships, statuses and priorities | Jira |
-| Requirement IDs, target releases and maturity | Jira |
-| Detailed requirement text/specification | GitHub requirements documentation |
+| Requirement IDs, scope allocation (Fix Version/s) and maturity | Jira |
+| Detailed behaviour and acceptance criteria | GitHub [R2 specifications](requirements/r2/README.md) |
 | Source code, branches, commits and releases | GitHub |
 | Working discussion and refinement | Dedicated ChatGPT discussions, with outcomes transferred to Jira/GitHub |
 
-When a requirement is finalized:
+Refine one Feature at a time under [DL-37](https://myspace-a.atlassian.net/browse/DL-37).
 
-1. Prepare the final requirement text and its ID.
-2. Prepare the corresponding Jira Requirement issue details, including Feature link, target release, maturity and GitHub reference as applicable.
-3. Prepare the matching update to the GitHub requirements document.
-4. Review and approve the coordinated updates before publishing them.
-
-This keeps Jira as the lightweight tracking system and GitHub as the authoritative home for detailed requirement specifications.
+1. Select related Requirement IDs and check their scope, dependencies and applicable decisions.
+2. Refine the behaviour and agree how to assess it. Prepare the Feature sections and matching Jira changes together, preserving IDs and lowercase anchors.
+3. Obtain explicit project-owner approval before publication. This includes any wording change that affects behaviour or what counts as passing.
+4. Publish the coordinated updates under the [project workflow](PROJECT_WORKFLOW.md), observing the separate authorisation for GitHub Specification links.
+5. Check both systems against the approved changes. Confirm the ID, issue key, Feature, allocation and specification target agree and that the link opens the correct section.
 
 ---
 
