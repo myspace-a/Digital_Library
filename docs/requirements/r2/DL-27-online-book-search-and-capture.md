@@ -1,0 +1,124 @@
+# DL-27 — Online Book Search and Capture
+
+## Requirements
+
+Scenario B adds [RQ-089](#rq-089), [RQ-090](#rq-090). The remaining requirements belong to the Scenario A foundation.
+
+<a id="rq-081"></a>
+### RQ-081 — Search external book sources by title
+
+[Jira DL-118](https://myspace-a.atlassian.net/browse/DL-118)
+
+Let users search external book sources by title.
+
+<a id="rq-082"></a>
+### RQ-082 — Search external book sources by ISBN
+
+[Jira DL-119](https://myspace-a.atlassian.net/browse/DL-119)
+
+Look up a book by ISBN and handle invalid input or a search with no matches.
+
+<a id="rq-083"></a>
+### RQ-083 — Capture ISBNs using the device camera
+
+[Jira DL-120](https://myspace-a.atlassian.net/browse/DL-120)
+
+Allow ISBN capture with the device camera and keep manual entry available when camera access fails.
+
+<a id="rq-084"></a>
+### RQ-084 — Present matching search results with information supporting book selection
+
+[Jira DL-121](https://myspace-a.atlassian.net/browse/DL-121)
+
+Show enough information about matching books for the user to distinguish editions and select a result.
+
+<a id="rq-085"></a>
+### RQ-085 — Populate available book metadata from the selected result
+
+[Jira DL-122](https://myspace-a.atlassian.net/browse/DL-122)
+
+Fill in available book details from the chosen result without inventing missing values.
+
+<a id="rq-086"></a>
+### RQ-086 — Allow manual review and editing of retrieved metadata before saving
+
+[Jira DL-123](https://myspace-a.atlassian.net/browse/DL-123)
+
+Let the user check and correct retrieved details before saving the book.
+
+<a id="rq-087"></a>
+### RQ-087 — Retrieve available book cover images
+
+[Jira DL-124](https://myspace-a.atlassian.net/browse/DL-124)
+
+Retrieve available cover images for new books, including through ISBN lookup.
+
+<a id="rq-088"></a>
+### RQ-088 — Display a placeholder when no cover is available
+
+[Jira DL-125](https://myspace-a.atlassian.net/browse/DL-125)
+
+Show a placeholder when no cover image is available.
+
+<a id="rq-089"></a>
+### RQ-089 — Retrieve publisher information when available
+
+[Jira DL-126](https://myspace-a.atlassian.net/browse/DL-126)
+
+Retrieve publisher details when the source provides reliable information.
+
+<a id="rq-090"></a>
+### RQ-090 — Retrieve series and volume information when available
+
+[Jira DL-127](https://myspace-a.atlassian.net/browse/DL-127)
+
+Retrieve series and volume details when reliable values are available.
+
+<a id="rq-092"></a>
+### RQ-092 — Support suitable external metadata providers and fallback mechanisms
+
+[Jira DL-129](https://myspace-a.atlassian.net/browse/DL-129)
+
+Support suitable external sources and fallback lookup when the primary source cannot supply book data.
+
+<a id="rq-093"></a>
+### RQ-093 — Handle missing inconsistent or conflicting external metadata
+
+[Jira DL-130](https://myspace-a.atlassian.net/browse/DL-130)
+
+Make missing or conflicting details apparent so the user can review uncertain information.
+
+<a id="rq-094"></a>
+### RQ-094 — Protect API credentials and prevent unauthorized use
+
+[Jira DL-131](https://myspace-a.atlassian.net/browse/DL-131)
+
+Protect lookup credentials from disclosure and unauthorised use. Keep usable secrets out of public code.
+
+<a id="rq-095"></a>
+### RQ-095 — Respect provider quotas usage conditions and service limitations
+
+[Jira DL-132](https://myspace-a.atlassian.net/browse/DL-132)
+
+Keep requests within the provider's quotas, terms of use and service limits.
+
+<a id="rq-096"></a>
+### RQ-096 — Handle external service failures timeouts and unavailable providers
+
+[Jira DL-133](https://myspace-a.atlassian.net/browse/DL-133)
+
+Handle timeouts, failures and unavailable services while keeping manual book creation available.
+
+<a id="rq-097"></a>
+### RQ-097 — Preserve user privacy when communicating with external providers
+
+[Jira DL-134](https://myspace-a.atlassian.net/browse/DL-134)
+
+Send only information needed for lookup and protect the user's private library data.
+
+<a id="rq-098"></a>
+### RQ-098 — Provide reusable book-data retrieval capabilities for other Features
+
+[Jira DL-135](https://myspace-a.atlassian.net/browse/DL-135)
+
+Make book and cover retrieval reusable across Features, including missing-cover lookup during Excel import.

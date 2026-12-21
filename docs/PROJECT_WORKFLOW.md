@@ -83,6 +83,7 @@ GitHub is used for:
 **Repository documentation under [DL-7](https://myspace-a.atlassian.net/browse/DL-7)**
 
 - `docs/` contains active project documentation.
+- The [R2 Requirements Index](requirements/r2/README.md) links to Feature specifications.
 - `docs/architecture/` contains architecture decisions and specifications.
 - `docs/reference/` holds historical and supporting material, including the
   [R1 requirements](reference/r1/R1_REQUIREMENTS.md),
@@ -149,7 +150,7 @@ Durable project information should be recorded in the appropriate project system
 
 In particular:
 
-- Requirements → Jira and project documentation
+- Requirements → Jira for tracking and GitHub for specifications
 - Decisions → Jira
 - Bugs → Jira
 - Tasks → Jira
@@ -165,7 +166,8 @@ Information should have a clear home.
 
 | Information | Primary system |
 |---|---|
-| Requirements and backlog | Jira |
+| Requirement IDs, scope allocation, status, maturity, relationships and backlog | Jira |
+| Detailed behaviour and acceptance criteria | GitHub |
 | Decisions | Jira |
 | Tasks | Jira |
 | Bugs | Jira |
@@ -601,7 +603,7 @@ Defines what the application should do.
 
 ### Output
 
-Requirements that can be recorded in Jira and/or stable project documentation.
+Coordinated Jira and GitHub updates following the [Feature refinement process](JIRA_ISSUE_USAGE.md#9-sources-of-truth-and-update-process).
 
 ---
 
@@ -1420,7 +1422,7 @@ The following distinction should be maintained:
 
 | Type | Destination |
 |---|---|
-| Project requirement | Jira / project documentation |
+| Project requirement | Jira for tracking and GitHub for specifications |
 | Project decision | Jira |
 | Project architecture | GitHub |
 | Project workflow | `PROJECT_WORKFLOW.md` |
