@@ -83,6 +83,9 @@ RQ-000. Detailed refinement and product testing continue separately.
 
 ## Decision 6 — R2 development roadmap
 
+Open the [R2 Package Guide](R2-PACKAGE-GUIDE.md) to choose the next ready
+package, its working chat and the first outcome to review.
+
 On 22 December the owner approved 23 packages and seven milestones. Use
 *Digital Library R2 - Decision 6 Roadmap* for scheduling and dependencies and
 *Digital Library R2 - Decision 6 Roadmap Review* for the rationale. Early

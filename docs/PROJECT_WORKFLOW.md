@@ -961,6 +961,8 @@ Where appropriate:
 # 12. Development Workflow
 
 Use the roadmap dependencies to choose one ready outcome the owner can review.
+The [R2 Package Guide](project-management/R2-PACKAGE-GUIDE.md) lists the
+prerequisites, suggested chat and first review point for each package.
 A package may span Features, working sessions and Codex tasks. Take shared
 design or feasibility questions to Architecture or UI/UX with an example.
 Check the owning specifications and refine open behaviour progressively in
