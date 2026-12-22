@@ -51,9 +51,10 @@ Open [the local app](http://127.0.0.1:8000/) and use sample data. Leave producti
 
 ## Project Documentation
 
+- [R2 Package Guide](docs/project-management/R2-PACKAGE-GUIDE.md) — prerequisites, suggested chats and first review points for P01–P23
 - [Project workflow](docs/PROJECT_WORKFLOW.md) · [Jira issue usage rules](docs/JIRA_ISSUE_USAGE.md) · [Agent instructions](AGENTS.md)
 - [Architecture records](docs/architecture/) · [R1-to-R2 data migration](docs/architecture/Data%20Migration%20strategy.md) · [Backup and recovery](docs/architecture/Back%20up%20strategy.md)
 - [Historical R1 requirements](docs/reference/r1/R1_REQUIREMENTS.md) · [Learnings and retrospective](docs/DIGITAL_LIBRARY_LEARNINGS_AND_RETROSPECTIVE.md)
 - [Digital Library in Jira](https://myspace-a.atlassian.net/browse/DL) · [DL-37 requirements baseline and scope](https://myspace-a.atlassian.net/browse/DL-37)
 
-The [R2 Requirements Index](docs/requirements/r2/README.md) links to the initial specifications by Epic and Feature. Decision 6 will define the development roadmap.
+The [R2 Requirements Index](docs/requirements/r2/README.md) links to the initial specifications by Epic and Feature. The owner approved the development roadmap in [DL-37 Decisions 1–6](docs/project-management/DL-37-R2-DECISIONS.md).

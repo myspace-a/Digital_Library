@@ -115,7 +115,9 @@ Do not add In Development, Implemented or Verified as Requirement workflow statu
 
 ## 5. Task conventions
 
-Use a Task for a concrete implementation action or other defined piece of work.
+Reuse an existing issue when it covers the work. Create a Task for a distinct
+actionable outcome. A roadmap package can involve several Tasks. A planning
+row or a working session alone does not require one.
 
 | Field | Rule |
 |---|---|
@@ -123,7 +125,8 @@ Use a Task for a concrete implementation action or other defined piece of work.
 | **Description** | Optional in Jira, but should explain the work. |
 | **Assignee** | Optional. |
 | **Priority** | Optional. |
-| **Related Requirement** | Link using **Relates to** when the Task implements a Requirement. |
+| **Related Requirement** | Link each relevant Requirement using **Relates to**. |
+| **Work package** | Use the existing Task field for the applicable roadmap ID (for example, P01). Confirm the value can be set on first use. |
 
 A Task normally implements an approved Requirement. If the work is not associated with a Requirement, a direct Requirement link is not applicable.
 
@@ -195,6 +198,7 @@ Requirement status, Requirement maturity, and Task/Bug status must not be confus
 | Requirement IDs, scope allocation (Fix Version/s) and maturity | Jira |
 | Detailed behaviour and acceptance criteria | GitHub [R2 specifications](requirements/r2/README.md) |
 | Source code, branches, commits and releases | GitHub |
+| Milestone results | Link from Jira to the [sanitised GitHub record](PROJECT_WORKFLOW.md#16-testing-workflow). Keep sensitive evidence private. |
 | Working discussion and refinement | Dedicated ChatGPT discussions, with outcomes transferred to Jira/GitHub |
 
 Refine one Feature at a time under [DL-37](https://myspace-a.atlassian.net/browse/DL-37).
