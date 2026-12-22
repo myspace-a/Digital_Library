@@ -960,6 +960,18 @@ Where appropriate:
 
 # 12. Development Workflow
 
+Use the roadmap dependencies to choose one ready outcome the owner can review.
+A package may span Features, working sessions and Codex tasks. Take shared
+design or feasibility questions to Architecture or UI/UX with an example.
+Check the owning specifications and refine open behaviour progressively in
+each Feature chat. Confirm prerequisites and approval before implementation
+in Build. Take the build and results to QA for acceptance review. Record the
+outcome before selecting the next ready work.
+
+Before reusing R1 functionality, Codex assesses what to retain, whether to
+split affected large files and how to verify preserved behaviour. Include
+any proposed split in the implementation scope for owner approval.
+
 Define one approved work package, exclude unrelated changes and assess risk
 and complexity before selecting a development path under DL-7.
 
@@ -1160,6 +1172,19 @@ Testing should cover, where applicable:
 
 A feature is not complete merely because the implementation compiles or appears to work during development.
 
+Codex runs repeatable checks. ChatGPT or Dot summarises the evidence.
+The owner checks representative Android journeys, recovery on a second
+device and migration on PC, and accepts milestones. Keep one sanitised
+record per milestone under `docs/testing/r2/`. Identify the build, running
+version, device, environment and requirement IDs. Compare expected and
+observed results, mark untested criteria and retain original failures and
+retests with their respective builds. Link the record from Jira. Store real
+exports, backups and sensitive evidence privately.
+
+A failed or untested required criterion keeps the milestone open.
+Independent Test work can continue. Production needs separate owner
+authorisation under section 17.
+
 Track implementation completion, deployment success and requirement verification
 separately. Verify behaviour against acceptance criteria. Exercise previews
 and check isolation as specified in section 14.1. After production deployment
@@ -1194,7 +1219,7 @@ releases.
 - **Scenario C** contains enhancements to consider individually after R2.
   No R3 scope or future release commitment has been approved.
 
-DL-37 Decision 6 will define the detailed development roadmap.
+[DL-37 Decision 6](project-management/DL-37-R2-DECISIONS.md) records the approved development roadmap.
 
 ## 17.1 Production promotion
 

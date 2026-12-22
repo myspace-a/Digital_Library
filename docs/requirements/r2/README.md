@@ -1,6 +1,6 @@
 # R2 Requirements Index
 
-[DL-37 Decision 4](https://myspace-a.atlassian.net/browse/DL-37) defines the release scope.
+[DL-37 Decision 4](https://myspace-a.atlassian.net/browse/DL-37) defines the release scope. See [DL-37 Decisions 1–6](../../project-management/DL-37-R2-DECISIONS.md) for the approved roadmap and rationale. R1 stays in Production throughout development.
 
 - **Scenario A** covers 144 foundational requirements for development and validation in Test only.
 - **Scenario B** includes all of A plus 11 additions. These 155 requirements form the single approved R2 production scope. Release requires successful final acceptance testing and explicit project-owner authorisation.
