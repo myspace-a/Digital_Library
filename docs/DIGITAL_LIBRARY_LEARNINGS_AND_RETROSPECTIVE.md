@@ -1,7 +1,7 @@
 # Digital Library --- Learnings & Retrospective
 
 **Document status:** Initial baseline\
-**Last updated:** 2026-12-13\
+**Last updated:** 2026-12-25\
 **Purpose:** Capture project learnings, reflect on what worked and what
 did not, and build a reusable approach for future AI-assisted software
 projects.
@@ -160,6 +160,36 @@ project procedures and repository instructions from the details that
 belong only in a task prompt.
 
 **Classification:** Reusable.
+
+**Learning (L-016)** — Decide where an important AI-generated document
+will live and how it will be revised and archived when you create it.
+Keep one stable master, distinguish working copies and validate each revision.
+
+**Observation** — During [DL-37](https://myspace-a.atlassian.net/browse/DL-37)
+Decisions 4 and 6, ChatGPT, Dot and Codex helped prepare and revise Word
+and Excel deliverables. Revisions saved as separate files across conversations,
+tools and storage locations left multiple copies in ChatGPT Library.
+
+Finding the latest approved version took extra reconciliation work. An
+editor could start from an obsolete copy, or a reference could lead to a
+superseded file. Either could leave supporting analysis inconsistent with
+approved decisions and specifications.
+
+**Digital Library application** — The owner identified and validated four
+masters, moved them to the private Google Drive folder **Digital Library Project**
+and verified the transfers with SHA-256 checksums. Jira DL-37 holds the
+controlled links. The GitHub decision record and package guide now cite the
+files through Jira. ChatGPT Library holds working copies and historical
+archives, including eight historical, duplicate or superseded files archived
+under `Digital Library/Archive/DL-37/`. Follow the
+[Office revision procedure](PROJECT_WORKFLOW.md#revising-an-office-master)
+for future changes.
+
+**Future projects** — Consider agreeing on document ownership, storage,
+revision and archival rules at project initialisation. This is a candidate
+for future AI Development Playbook review. Wider adoption remains open.
+
+**Classification** — Reusable.
 
 ### 3.3 Project management and decision traceability
 
@@ -435,6 +465,11 @@ identifier so a lesson can be referenced in later discussions.
 **Source for L-011 through L-015:** Codex Cloud adoption and AI workflow
 refinement.
 
+**Source and action for L-016** — [DL-37](https://myspace-a.atlassian.net/browse/DL-37),
+Decisions 4 and 6. Digital Library implemented the controls in
+[PROJECT_WORKFLOW.md §3.3](PROJECT_WORKFLOW.md#33-one-source-of-truth-for-each-type-of-information).
+Consider wider adoption in a future AI Development Playbook review.
+
   -----------------------------------------------------------------------------------
   ID             Topic           Learning             Classification   Status
   -------------- --------------- -------------------- ---------------- --------------
@@ -510,6 +545,10 @@ Separate environment strategy from hosting-provider selection. Consider using Cl
                                  reports from
                                  independent checks.
 
+  L-016          Office files    Keep one approved    Reusable         Implemented
+                                 master and revise                     in Digital
+                                 it in place (DL-37).                  Library.
+
   -----------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
@@ -526,7 +565,7 @@ project-specific implementation details in the appropriate project
 documentation rather than duplicating the full specification here.
 
 **Follow-up:** Continue capturing project lessons here. Periodically
-review L-011 through L-015 for possible incorporation into the AI
+review L-011 through L-016 for possible incorporation into the AI
 Development Playbook. Recording a reusable lesson here does not
 formally adopt it as methodology.
 

@@ -166,22 +166,68 @@ Information should have a clear home.
 
 | Information | Primary system |
 |---|---|
-| Requirement IDs, scope allocation, status, maturity, relationships and backlog | Jira |
-| Detailed behaviour and acceptance criteria | GitHub |
+| Requirement IDs, scope and release allocation, status, maturity, relationships and backlog | Jira |
+| Detailed requirements, behaviour and acceptance criteria | GitHub |
 | Decisions | Jira |
 | Tasks | Jira |
 | Bugs | Jira |
 | Source code | GitHub |
 | Branches and commits | GitHub |
 | Releases and tags | GitHub |
-| Stable project documentation | GitHub |
+| Stable project documentation, including the development workflow, decision records and package guidance | GitHub |
+| Controlled links to private Office masters | Jira |
+| Word, Excel and other supporting Office masters | Google Drive |
+| Working documents, exploratory analysis, generated deliverables and historical archives | ChatGPT Library |
 | Architecture documentation | GitHub |
 | Development methodology | AI Development Playbook |
 | Working discussions | ChatGPT |
 | Implementation | Development tool / coding agent |
-| Test evidence | Project test records / Jira / GitHub, according to project needs |
+| Test evidence | Project test records / Jira / GitHub (sanitised evidence only in GitHub), according to project needs |
 
 A ChatGPT conversation should not become the only place where an important project decision exists.
+
+#### Office document management
+
+Keep one master per document in the private Google Drive folder **Digital Library Project**.
+Keep the folder flat until additional organisation is useful. Use Drive version
+history for approved revisions. Keep the filename stable and avoid competing
+copies with suffixes such as `final`, `final-v2` or `(1)`.
+
+Jira remains the project management system of record. Put controlled links
+on the relevant issue. In public GitHub documentation, cite the exact filename
+and link to that issue, as in the [DL-37 decision record](project-management/DL-37-R2-DECISIONS.md).
+Never publish private Google Drive or ChatGPT Library URLs in GitHub.
+Office documents cannot override approved Jira decisions or authoritative
+GitHub specifications.
+
+When creating a deliverable, agree with the owner how it will be used.
+
+- **Frozen planning baselines** preserve the scope or plan as approved.
+  Keep them intact when tracking subsequent progress.
+- **Historical decision support** preserves earlier analysis for traceability.
+  For example, the DL-37 Decision 4 Word review is historical. The approved
+  matrix and recorded decisions govern scope.
+- **Actively maintained documents** evolve through approved revisions of
+  the same Drive file.
+
+#### Revising an Office master
+
+1. Retrieve the current master from Drive and note its version or last
+   modification time. Never start from a ChatGPT Library archive.
+2. Give a working copy of that version to the authorised AI tool or editing application.
+3. Make the requested changes, preserving the original file format and unrelated content.
+4. Compare the revision with the master. Check the changes against the relevant
+   decisions and specifications, including formulas, layout and links as applicable.
+5. Obtain project-owner approval before publishing.
+6. Recheck the Drive version. If it changed during editing, reconcile the edits
+   with the latest master and repeat review and approval before proceeding.
+7. Save the approved revision as a new version of the existing Drive file to
+   preserve its identity and links. If the tool cannot do this directly, select
+   the existing file in Drive and use **Manage versions** → **Upload new version**.
+8. Reopen the master through Jira, verify the approved content and check
+   the filename and relevant references in Jira and GitHub.
+9. Archive working copies in ChatGPT Library when useful for traceability.
+   Treat archived copies as historical references only.
 
 ## 3.4 Protect working software and user data
 
