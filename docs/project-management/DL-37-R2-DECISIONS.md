@@ -6,6 +6,10 @@ history and amendments. Its opening **Approved decisions** groups the first
 two outcomes without separate titles. The headings below describe them.
 Later approvals supersede earlier lists of outstanding decisions.
 
+DL-37 is closed. The roadmap documentation has been published and verified.
+Use the controlled links in DL-37 to access the Office masters in the private
+Google Drive folder **Digital Library Project**.
+
 ## Decision 1 — Epics, Features and Requirements
 
 The owner retained the DL-6 relationships and distinguished three levels of
@@ -58,7 +62,11 @@ Pages Test. Add 11 for B (155 unique requirements). Make one Scenario B
 production release only after final acceptance and separate explicit owner
 authorisation under the [DL-7 release workflow](../PROJECT_WORKFLOW.md#17-release-workflow).
 
-Jira allocation was reconciled against *Digital Library R2 - Decision 4 Scope Matrix*.
+The approved scope matrix `DL-37-Decision-4-Scope-Matrix.xlsx` and the
+recorded decisions govern R2 scope. Jira allocation was reconciled against
+the matrix. `DL-37-Decision-4-Scope-Review-Historical.docx` contains
+historical analysis only.
+
 The 39 deferred IDs have no committed version. Scenario C remains a set of
 individual future candidates. R2 retains one primary backup provider subject
 to feasibility. Cloudflare R2 storage and multiple providers are deferred.
@@ -86,10 +94,12 @@ RQ-000. Detailed refinement and product testing continue separately.
 Open the [R2 Package Guide](R2-PACKAGE-GUIDE.md) to choose the next ready
 package, its working chat and the first outcome to review.
 
-On 22 December the owner approved 23 packages and seven milestones. Use
-*Digital Library R2 - Decision 6 Roadmap* for scheduling and dependencies and
-*Digital Library R2 - Decision 6 Roadmap Review* for the rationale. Early
-phone feedback and feasibility work expose risks while independent local
+On 22 December the owner approved 23 packages and seven milestones.
+`DL-37-Decision-6-Roadmap.xlsx` is the approved planning reference for
+scheduling and dependencies. `DL-37-Decision-6-Roadmap.docx` provides
+the supporting rationale.
+
+Early phone feedback and feasibility work expose risks while independent local
 work continues. Apply the [development workflow](../PROJECT_WORKFLOW.md#12-development-workflow)
 and [milestone evidence rules](../PROJECT_WORKFLOW.md#16-testing-workflow).
 
@@ -100,11 +110,11 @@ and independent same-version second-device recovery for A. Check continuity
 of an existing A library in B. Draft cutover and recovery instructions before
 rehearsal and finalise them after acceptance of the identified B candidate.
 
-**Follow-up.** Review this publication and the aligned roadmap files. The
-first planned Task is to document and review the R2 book-and-shelf model.
+**Outstanding work.** The first planned Task (P01) is to document and
+review the R2 book-and-shelf model.
 The owner confirmed the Work package field exists. Verify it accepts P01
 when Task creation is authorised. Revisit the 99 active-owner-hour estimate
 after M1. Provider eligibility, private retrieval, runnable matching builds,
 catalogue quality, credentials, series overwrite and divergent cloud-copy
 handling still need investigation or agreement. Planning approval grants
-no authority to implement, close DL-37 or release.
+no authority to implement or release.

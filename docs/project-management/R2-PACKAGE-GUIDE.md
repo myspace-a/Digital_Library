@@ -5,9 +5,14 @@ a chat and see what to show the owner first. Adapt the chat to the question.
 The first outcome is a review point. The owner accepts milestones against
 the [required evidence](../PROJECT_WORKFLOW.md#16-testing-workflow).
 
-Use the Excel workbook *Digital Library R2 - Decision 6 Roadmap* for the
-detailed schedule, full package scope and requirement IDs. The
-[R2 Requirements Index](../requirements/r2/README.md) links to the Feature
+`DL-37-Decision-6-Roadmap.xlsx` is the approved planning reference for
+scheduling and dependencies. It also lists the full package scope and
+requirement IDs. `DL-37-Decision-6-Roadmap.docx` provides the supporting
+rationale. Use [DL-37 in Jira](https://myspace-a.atlassian.net/browse/DL-37)
+for controlled links to the Office masters in the private Google Drive
+folder **Digital Library Project**.
+
+The [R2 Requirements Index](../requirements/r2/README.md) links to the Feature
 specifications. See [DL-37](DL-37-R2-DECISIONS.md) for the approved decisions.
 
 ## P01–P23
