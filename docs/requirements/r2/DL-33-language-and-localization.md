@@ -1,5 +1,7 @@
 # DL-33 — Language and Localization
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D4–D6 bilingual labels and D6.7–D6.8 installation-local preferences.
+
 ## Requirements
 
 All requirements below belong to the Scenario A foundation.

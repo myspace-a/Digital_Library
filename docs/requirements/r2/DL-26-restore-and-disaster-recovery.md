@@ -2,6 +2,8 @@
 
 Follow the [DL-5 backup and recovery rules](../../architecture/Back%20up%20strategy.md) and the [DL-4 migration and import rules](../../architecture/Data%20Migration%20strategy.md). Recovery must be possible independently of the original installation, with access to the backup and a runnable same-version build. Demonstrate recovery on a second device.
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D6.7–D8 validation, recovery and isolation.
+
 ## Requirements
 
 All requirements below belong to the Scenario A foundation.
@@ -18,7 +20,7 @@ Show backups from the connected provider with their dates, provider and validati
 
 [Jira DL-99](https://myspace-a.atlassian.net/browse/DL-99)
 
-Check integrity and require the exact application version that created the backup. Reject incompatible or invalid backups without changing the library.
+Validate the entire native backup under D6.7–D7, including purpose, environment, integrity and relationships. Require a supported backup format and exact application version, including patch. Reject any mandatory failure without repair or partial writes.
 
 <a id="rq-063"></a>
 ### RQ-063 — Require protective Excel export before replacing a library and explicit confirmation before restoration
@@ -32,7 +34,7 @@ Before replacing a library, verify that a protective Excel export succeeded. Sto
 
 [Jira DL-101](https://myspace-a.atlassian.net/browse/DL-101)
 
-Replace the whole dataset atomically and report the result. Never merge, create a cloud backup, change historical backups or automatically upload the protective export.
+Replace the whole dataset atomically and report the result. Preserve local settings and keep sync off until the user verifies recovery and explicitly enables it. Never merge, create a cloud backup, change historical backups or automatically upload the protective export.
 
 <a id="rq-065"></a>
 ### RQ-065 — Provide safe explicitly confirmed full-dataset erasure while preserving independent recovery copies

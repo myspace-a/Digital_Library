@@ -2,6 +2,8 @@
 
 The [DL-4 migration and import rules](../../architecture/Data%20Migration%20strategy.md) apply to initial and subsequent imports. Apply the [DL-5 backup and recovery rules](../../architecture/Back%20up%20strategy.md) before complete imports or other substantial replacements.
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D4–D6 workbook layout, validation and conflict rules, D7 compatibility and D8 isolation.
+
 ## Requirements
 
 All requirements below belong to the Scenario A foundation.
@@ -11,35 +13,35 @@ All requirements below belong to the Scenario A foundation.
 
 [Jira DL-55](https://myspace-a.atlassian.net/browse/DL-55)
 
-Export the complete supported library as an independent, human-readable XLSX file.
+Export the complete supported library as a human-readable XLSX with Books / Libri, Shelves / Scaffali (including empty shelves) and Metadata. Follow D4–D6 for text columns, order and the eight metadata properties.
 
 <a id="rq-019"></a>
 ### RQ-019 — Import library data from XLSX files
 
 [Jira DL-56](https://myspace-a.atlassian.net/browse/DL-56)
 
-Allow repeated XLSX imports into an empty library or one that already contains records.
+Allow repeated XLSX imports into empty or populated libraries. Require only the Books sheet with Title and Shelf headers. Apply D7 format checks and D8 origin safeguards even when optional sheets are absent.
 
 <a id="rq-020"></a>
 ### RQ-020 — Support approved Excel field structure and Italian/English header conventions
 
 [Jira DL-57](https://myspace-a.atlassian.net/browse/DL-57)
 
-Support the agreed Excel field structure and both Italian and English column headers.
+Map by supported Italian or English headers in any order. Accept mixed-language values, internal codes and only the field-specific D6.6 aliases. Export current labels in the UI language. Apply Genre rules in Scenario B only and reject unsupported input that risks data loss.
 
 <a id="rq-021"></a>
 ### RQ-021 — Validate import files and identify missing, unrecognized or invalid information
 
 [Jira DL-58](https://myspace-a.atlassian.net/browse/DL-58)
 
-Before writing data, identify missing or unrecognised columns, invalid or incomplete values and mandatory fields that cannot be populated. Distinguish warnings and exclusions from valid data.
+Require title and shelf text on every book row, even with IDs. Report and exclude incomplete mandatory data. Report unknown columns. Distinguish omitted columns from empty cells and warn of lost information before replacement. Missing controlled values become unspecified. Exclude rows with malformed IDs or unsupported values and report the row, field, original input and reason.
 
 <a id="rq-022"></a>
 ### RQ-022 — Preview proposed import changes before modifying the library
 
 [Jira DL-59](https://myspace-a.atlassian.net/browse/DL-59)
 
-Show the proposed changes, record counts and shelves to be created before asking for approval.
+Preview counts, actions, proposed shelves, conflicts, exclusions and warnings. Before any conflict decision, offer a separate XLSX comparison with source row, book ID, title, field, existing value and incoming value, available even if the user then cancels.
 
 <a id="rq-023"></a>
 ### RQ-023 — Require explicit user approval before importing
@@ -53,42 +55,42 @@ Wait for the user's explicit approval of the previewed import before changing th
 
 [Jira DL-61](https://myspace-a.atlassian.net/browse/DL-61)
 
-Create any required new shelves as part of the approved import.
+Resolve both sheets together under D6.1–D6.4. Propose new shelves from either sheet and create them on approval. Require explicit resolution or exclusion of inconsistent references. Never infer renames, merges or deletions.
 
 <a id="rq-025"></a>
 ### RQ-025 — Identify new, identical and conflicting book records during incremental imports
 
 [Jira DL-62](https://myspace-a.atlassian.net/browse/DL-62)
 
-For an incremental import, distinguish new books, identical matches and matches that differ from the existing record.
+Check incoming duplicates independently of row order before matching the library. Match by valid Book ID first. Without an ID, only one matching valid ISBN candidate with a matching title is eligible for explicit replacement. Distinguish new, identical, UUID-confirmed, eligible potential and ambiguous records under D6.5. Preserve distinct UUIDs sharing an ISBN and warn. ISBN alone never authorises replacement.
 
 <a id="rq-026"></a>
 ### RQ-026 — Allow retention or complete replacement of conflicting records during import
 
 [Jira DL-63](https://myspace-a.atlassian.net/browse/DL-63)
 
-Let users resolve conflicts individually or in bulk. Keep the entire existing record or replace it with the entire incoming record. Never silently overwrite or selectively combine fields.
+Make a separate bulk choice for UUID-confirmed conflicts and for eligible potential matches. Replace all complete records in the group while preserving local IDs, keep/skip all, or stop the entire import. Ambiguous groups allow only report, skip or stop. Never overwrite silently or combine fields. Individual in-app book decisions are deferred.
 
 <a id="rq-027"></a>
 ### RQ-027 — Perform imports atomically and preserve existing data on failure or interruption
 
 [Jira DL-64](https://myspace-a.atlassian.net/browse/DL-64)
 
-Commit the whole import together. On error or interruption, preserve the previous library, report the failure and allow correction and retry.
+Commit accepted books and associated shelves together after final approval. Preserve the previous library on cancellation, failure or interruption. Report failures and allow correction and retry.
 
 <a id="rq-028"></a>
 ### RQ-028 — Report import results through a mobile-friendly summary and exportable detailed log
 
 [Jira DL-65](https://myspace-a.atlassian.net/browse/DL-65)
 
-Show the outcome, source and imported counts, exclusions, records needing attention, warnings and errors in a mobile summary. Offer an exportable log identifying affected records and explaining individual errors.
+Show the outcome, actions, source and imported counts, exclusions, records needing attention, warnings and errors in a mobile summary. Offer an exportable log identifying affected records and explaining individual errors.
 
 <a id="rq-029"></a>
 ### RQ-029 — Support imported cover URLs and retrieval of missing covers
 
 [Jira DL-66](https://myspace-a.atlassian.net/browse/DL-66)
 
-Preserve supplied cover URLs and use shared book lookup for missing covers. An unavailable cover must not block an otherwise valid import.
+Compare before enrichment. Preserve supplied URLs. Only for new books missing a URL, try shared lookup when online and permitted and report successful enrichment. Replacements use the incoming URL including intentional clearing, subject to omitted-column warnings. Never enrich retained or skipped records. Lookup failure cannot block import.
 
 <a id="rq-030"></a>
 ### RQ-030 — Add new books without modifying existing records absent from the import file
@@ -102,4 +104,4 @@ Add new books and leave records absent from the file unchanged.
 
 [Jira DL-68](https://myspace-a.atlassian.net/browse/DL-68)
 
-Skip identical matches so importing the same records again creates no duplicates.
+Skip identical records using D6.5 business-field comparison. Ignore translated labels, genre order, ISBN separators and technical metadata. Case corrections and changes between equivalent stored ISBN-10 and ISBN-13 forms count as edits.

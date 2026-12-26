@@ -1,5 +1,7 @@
 # DL-27 — Online Book Search and Capture
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D4–D5 lookup defaults, D6.5 cover precedence and D8 privacy.
+
 ## Requirements
 
 Scenario B adds [RQ-089](#rq-089), [RQ-090](#rq-090). The remaining requirements belong to the Scenario A foundation.
@@ -37,7 +39,7 @@ Show enough information about matching books for the user to distinguish edition
 
 [Jira DL-122](https://myspace-a.atlassian.net/browse/DL-122)
 
-Fill in available book details from the chosen result without inventing missing values.
+Fill available details without inventing missing values. Apply the model’s language and format defaults and overrides. Never infer genres from arbitrary provider subjects.
 
 <a id="rq-086"></a>
 ### RQ-086 — Allow manual review and editing of retrieved metadata before saving
@@ -121,4 +123,4 @@ Send only information needed for lookup and protect the user's private library d
 
 [Jira DL-135](https://myspace-a.atlassian.net/browse/DL-135)
 
-Make book and cover retrieval reusable across Features, including missing-cover lookup during Excel import.
+Make book and cover retrieval reusable across Features. For Excel imports follow [RQ-029](DL-13-excel-import-and-export.md#rq-029) for new books missing a cover URL.

@@ -1,5 +1,7 @@
 # DL-28 — Enhanced Book Editing
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D4–D5 ISBN handling and cover cache rules.
+
 ## Requirements
 
 All requirements below are Scenario B additions.
