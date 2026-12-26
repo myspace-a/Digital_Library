@@ -60,14 +60,14 @@ Count books marked as read and show the result.
 
 [Jira DL-202](https://myspace-a.atlassian.net/browse/DL-202)
 
-Count both `owned` and `lent_out` copies as owned. Exclude `borrowed` copies.
+Count only `owned` and `lent_out` copies as owned. Exclude `borrowed`, `not_owned` and `unknown`.
 
 <a id="rq-166"></a>
-### RQ-166 — Display the number of books on loan
+### RQ-166 — Display separate counts of books lent out and books borrowed
 
 [Jira DL-203](https://myspace-a.atlassian.net/browse/DL-203)
 
-Show the on-loan count. **Owner clarification pending** — determine whether this statistic counts `lent_out`, `borrowed` or both. Keep the two stored values distinct.
+Show **Libri dati in prestito / Books lent out** for `lent_out` only and **Libri presi in prestito / Books borrowed** for `borrowed` only. Lent-out copies also count towards [owned books](#rq-165). Do not combine the counts or track loans.
 
 <a id="rq-167"></a>
 ### RQ-167 — Allow users to show or hide library statistics

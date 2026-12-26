@@ -102,6 +102,8 @@ Use Unicode text. Trim exterior whitespace, preserve interior spacing, punctuati
 
 Manual defaults are it, paper, to_read and owned. Recognised online book language overrides Italian, unsupported known languages map to other, and missing language leaves Italian editable. Reliable online format overrides Paper. Reading status is personal and may change freely. Lent-out books remain owned. No loan tracking. Missing Excel controlled values become unknown, independently of manual defaults.
 
+**Ownership statistics.** [RQ-165](../requirements/r2/DL-32-book-display-and-statistics.md#rq-165) counts only `owned` plus `lent_out`. [RQ-166](../requirements/r2/DL-32-book-display-and-statistics.md#rq-166) shows `lent_out` and `borrowed` separately. For example, 450 `owned`, 15 `lent_out`, 8 `borrowed`, 25 `not_owned` and 2 `unknown` give **500 total, 465 owned, 15 lent out and 8 borrowed**. The owned and lent-out counts overlap.
+
 ### D5 catalogue | 50 approved values
 
 No primary genre, independent Genre UUID or custom entry in R2. Store distinct stable codes. The display language selects labels. Classifications can mix literary genres, forms and broad categories. Do not infer genres from arbitrary provider subjects. Scenario A may omit genres. Scenario B reads absent legacy genres as [] without a rewrite solely for that property. Reject unsupported newer input in A where data could be lost.
@@ -194,11 +196,11 @@ Validate, resolve shelves, detect incoming duplicates, match to the library, com
 | No ID, identical existing record | Skip without creating a duplicate. |
 | No ID, changed data, one matching valid ISBN candidate and matching title | Eligible for explicit replacement in a separate potential-match group. Preserve local UUID. |
 | No ID, ambiguous ISBN, conflicting title or uncertain identity | Exclude from replacement. Report for external correction. |
-| No usable ISBN on either side of a possible match | Matching title and author, or title alone where author is unavailable, triggers review. No replacement without a UUID. |
+| Incoming book, existing candidate or both lack a usable ISBN | After skipping identical records, review matching title and author, or title alone where author is unavailable. Replacement requires a valid matching Book UUID. |
 | Distinct valid ISBNs | Normally separate editions. Compare equivalent ISBN-10/13 for candidate identification first. |
 | No ID and no matching candidate | Create a fresh UUID on approved import. |
 
-Candidate comparisons ignore case and exterior whitespace, retain accents and punctuation, and use no fuzzy matching. An invalid ISBN alone never establishes identity. For comparison of business information, preserve case, punctuation, formatting and normalized stored ISBN length. Compare resolved shelf UUIDs, internal codes, genre sets and trimmed URL. Exclude technical metadata and thumbnails. A case correction or equivalent ISBN-10 to ISBN-13 edit is a difference. Localised labels, genre order and ISBN separators alone are not.
+Candidate comparisons ignore case and exterior whitespace, retain accents and punctuation, and use no fuzzy matching. An invalid ISBN triggers a non-blocking warning and never establishes identity on its own. For comparison of business information, preserve case, punctuation, formatting and normalized stored ISBN length. Compare resolved shelf UUIDs, internal codes, genre sets and trimmed URL. Exclude technical metadata and thumbnails. A case correction or equivalent ISBN-10 to ISBN-13 edit is a difference. Localised labels, genre order and ISBN separators alone are not.
 
 **Within one file.** Identical repeated UUID rows process once with redundant rows reported. Exclude every member of conflicting same-ID groups, ambiguous identical ID-less duplicates, conflicting ID-less rows sharing ISBN and incompatible updates targeting one local book. Preserve different UUIDs even with identical ISBNs and warn on import. Results must be row-order independent.
 
@@ -300,4 +302,24 @@ Send only necessary lookup inputs to permitted catalogue providers. Never send t
 | P15–P17 | Prove provider eligibility, retrieval, exact-version second-device restore, integrity failures, interruption, cancellation, no credential leakage, revoked access, isolated Test and failed-upload continuity. |
 | Scenario B and release | Verify 50 classifications, unsupported downgrade protection, identifiable running build, upgrade failure preservation, recovery continuity and explicit release authority. |
 
-**Open dependencies.** P05 needs the approved isolation rules and a verified disposable environment. P03 cloud eligibility, canonical checksum serialization, protection before overwriting a divergent cloud copy, concrete build retrieval and exact UI details remain downstream work. Confirm feature text alignment including RQ-026 before implementing import. Future candidates include custom genres, interactive unsupported-value mapping, individual book conflict resolution and deferred RQ-078. No new scope or implementation status follows from these examples.
+### Cover reimport
+
+1. Import a new book with a valid unique ISBN, no Book UUID and an empty Cover cell. A permitted lookup supplies a cover URL. Report the enrichment.
+2. Reimport the original row with the same title and ISBN, no UUID and the empty Cover cell. Report the URL difference as an eligible potential-match conflict before approval. Offer the independent field-level XLSX comparison before the bulk decision.
+3. Keep preserves the URL. Approved complete replacement clears it without another lookup. Stop leaves the library unchanged. If the Cover column is missing, warn explicitly about information loss before replacement.
+4. As a separate check, reimport a fresh unchanged R2 export containing the URL. Expect zero changes.
+
+### Open dependencies
+
+P05 needs the approved isolation rules and a verified disposable environment. P03 provider permission and technical feasibility, deterministic checksum bytes and digest encoding, divergent cloud-copy protection, matching build retrieval, independent recovery evidence and exact UI details remain downstream work.
+
+## Deferred and future enhancements
+
+Jira owns backlog and allocation. This table records decision traceability only. None of these candidates has a committed release. RQ-078 belongs to the original 39 deferred requirements. RQ-195–197 were added after the 194-requirement baseline. The live inventory contains 197 real requirements, including 42 outside R2, excluding DL-16 / RQ-000 test data. R2 retains 144 Scenario A requirements plus 11 Scenario B additions.
+
+| Requirement | Jira | Owning Feature | Source and boundary |
+|---|---|---|---|
+| RQ-195 | [DL-233](https://myspace-a.atlassian.net/browse/DL-233) | DL-11 | D5.3b. Custom genres alongside the 50 predefined values. Future refinement of reuse, duplicate handling, maintenance, language and exchange. |
+| RQ-196 | [DL-234](https://myspace-a.atlassian.net/browse/DL-234) | DL-13 | D6.4c. Interactive mapping of unsupported values across occurrences in the same field during an import. Persistence undecided. R2 excludes invalid rows and reports errors. |
+| RQ-197 | [DL-235](https://myspace-a.atlassian.net/browse/DL-235) | DL-13 | D6.5a.1. Individual keep or complete replacement decisions alongside bulk choices. No approval for selective field merging. |
+| RQ-078 | [DL-115](https://myspace-a.atlassian.net/browse/DL-115) | DL-11 | D6.8d. Existing deferred ordinary duplicate ISBN detection. Consider non-blocking Cancel or Save anyway separately from advanced resolution. Preserve invalid ISBN warnings and Excel duplicate checks in R2. |

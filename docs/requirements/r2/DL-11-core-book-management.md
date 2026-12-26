@@ -88,7 +88,7 @@ Store the optional cover URL separately from the replaceable local thumbnail. Ap
 
 [Jira DL-116](https://myspace-a.atlassian.net/browse/DL-116)
 
-Store zero or more distinct codes from the D5 bilingual catalogue under **Genre** in English and **Genere** in Italian. Treat missing legacy genres as an empty collection in B. Allow neither a primary genre nor custom entries.
+Store zero or more distinct codes from the D5 bilingual catalogue under **Genre** in English and **Genere** in Italian. Treat missing legacy genres as an empty collection in B. Allow no primary genre. Custom entries are [deferred under RQ-195](../../architecture/R2-BOOK-AND-SHELF-MODEL.md#deferred-and-future-enhancements).
 
 <a id="rq-080"></a>
 ### RQ-080 — Support a growing library without an artificial application-imposed book count limit

@@ -34,14 +34,14 @@ Map by supported Italian or English headers in any order. Accept mixed-language 
 
 [Jira DL-58](https://myspace-a.atlassian.net/browse/DL-58)
 
-Require title and shelf text on every book row, even with IDs. Report and exclude incomplete mandatory data. Report unknown columns. Distinguish omitted columns from empty cells and warn of lost information before replacement. Missing controlled values become unspecified. Exclude rows with malformed IDs or unsupported values and report the row, field, original input and reason.
+Require title and shelf text on every book row, even with IDs. Report and exclude incomplete mandatory data. Report unknown columns. Distinguish omitted columns from empty cells and warn of lost information before replacement. Missing controlled values become unspecified. Exclude rows with malformed IDs or unsupported values and report the row, field, original input and reason. Interactive mapping is deferred under RQ-196.
 
 <a id="rq-022"></a>
 ### RQ-022 — Preview proposed import changes before modifying the library
 
 [Jira DL-59](https://myspace-a.atlassian.net/browse/DL-59)
 
-Preview counts, actions, proposed shelves, conflicts, exclusions and warnings. Before any conflict decision, offer a separate XLSX comparison with source row, book ID, title, field, existing value and incoming value, available even if the user then cancels.
+Preview counts, actions, proposed shelves, conflicts, exclusions, warnings and potential information loss. Before any conflict decision, offer a separate XLSX comparison with source row, book ID, title, field, existing value and incoming value, available even if the user then cancels.
 
 <a id="rq-023"></a>
 ### RQ-023 — Require explicit user approval before importing
@@ -62,14 +62,16 @@ Resolve both sheets together under D6.1–D6.4. Propose new shelves from either 
 
 [Jira DL-62](https://myspace-a.atlassian.net/browse/DL-62)
 
-Check incoming duplicates independently of row order before matching the library. Match by valid Book ID first. Without an ID, only one matching valid ISBN candidate with a matching title is eligible for explicit replacement. Distinguish new, identical, UUID-confirmed, eligible potential and ambiguous records under D6.5. Preserve distinct UUIDs sharing an ISBN and warn. ISBN alone never authorises replacement.
+Check incoming duplicates independently of row order under D6.5. Match by valid Book UUID first. Skip identical records. Preserve distinct UUIDs sharing an ISBN and warn. An invalid ISBN alone never establishes identity and triggers a non-blocking warning.
+
+If either or both records lack a usable ISBN, review descriptive matches and require a valid matching UUID for replacement. Without a Book UUID, propose replacement only for a unique valid ISBN match (including equivalent ISBN-10/13 forms) with matching title. Preserve the local UUID. Report ambiguous matches and exclude them from replacement. For an approved new row without an ID or candidate, generate a fresh UUID.
 
 <a id="rq-026"></a>
 ### RQ-026 — Allow retention or complete replacement of conflicting records during import
 
 [Jira DL-63](https://myspace-a.atlassian.net/browse/DL-63)
 
-Make a separate bulk choice for UUID-confirmed conflicts and for eligible potential matches. Replace all complete records in the group while preserving local IDs, keep/skip all, or stop the entire import. Ambiguous groups allow only report, skip or stop. Never overwrite silently or combine fields. Individual in-app book decisions are deferred.
+Make a separate bulk choice for UUID-confirmed conflicts and for eligible potential matches. Replace all complete records in the group while preserving local IDs, keep/skip all, or stop the entire import. Ambiguous groups allow only report, skip or stop. Never overwrite silently or combine fields. Individual in-app book decisions are [deferred under RQ-197](../../architecture/R2-BOOK-AND-SHELF-MODEL.md#deferred-and-future-enhancements).
 
 <a id="rq-027"></a>
 ### RQ-027 — Perform imports atomically and preserve existing data on failure or interruption
@@ -83,14 +85,14 @@ Commit accepted books and associated shelves together after final approval. Pres
 
 [Jira DL-65](https://myspace-a.atlassian.net/browse/DL-65)
 
-Show the outcome, actions, source and imported counts, exclusions, records needing attention, warnings and errors in a mobile summary. Offer an exportable log identifying affected records and explaining individual errors.
+Show the outcome, actions, source and imported counts, exclusions, records needing attention, warnings and errors in a mobile summary. Offer an exportable detailed log identifying affected records, with source row, field, original value and reason where applicable. Keep this final report separate from the [pre-decision comparison](#rq-022).
 
 <a id="rq-029"></a>
 ### RQ-029 — Support imported cover URLs and retrieval of missing covers
 
 [Jira DL-66](https://myspace-a.atlassian.net/browse/DL-66)
 
-Compare before enrichment. Preserve supplied URLs. Only for new books missing a URL, try shared lookup when online and permitted and report successful enrichment. Replacements use the incoming URL including intentional clearing, subject to omitted-column warnings. Never enrich retained or skipped records. Lookup failure cannot block import.
+Compare before enrichment. Preserve supplied URLs. Only for new books missing a URL, try shared lookup when online and permitted and report successful enrichment. Replacements use the incoming URL including intentional clearing, subject to omitted-column warnings. Never enrich retained or skipped records. Lookup failure cannot block import. See the [cover reimport example](../../architecture/R2-BOOK-AND-SHELF-MODEL.md#cover-reimport).
 
 <a id="rq-030"></a>
 ### RQ-030 — Add new books without modifying existing records absent from the import file
