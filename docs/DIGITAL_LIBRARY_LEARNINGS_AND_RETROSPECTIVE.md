@@ -1,7 +1,7 @@
 # Digital Library --- Learnings & Retrospective
 
-**Document status:** Initial baseline\
-**Last updated:** 2026-12-25\
+**Document status:** P01 recorded, P02 evaluation pending\
+**Last updated:** 2026-12-26\
 **Purpose:** Capture project learnings, reflect on what worked and what
 did not, and build a reusable approach for future AI-assisted software
 projects.
@@ -455,6 +455,183 @@ As the project progresses, revisit these questions:
 -   Which activities were unnecessarily manual or repetitive?
 -   Which lessons can be reused in another project?
 
+### 5.1 P01 retrospective — book and shelf model
+
+On 26 December 2026 the owner formally accepted P01 and closed
+[DL-232](https://myspace-a.atlassian.net/browse/DL-232).
+[PR #5](https://github.com/myspace-a/Digital_Library/pull/5) changed 18
+documentation files and [merged into release-2](https://github.com/myspace-a/Digital_Library/commit/565d3629ab6b4c5129658d6a70ee5b5137ed2c7f).
+Acceptance covered the eight approved decision groups (D1–D8) and contracts
+in the [R2 book and shelf model](architecture/R2-BOOK-AND-SHELF-MODEL.md).
+Application implementation and functional verification remained separate.
+
+**What worked.** Dedicated architecture discussions gave the owner room
+to test business rules against everyday use in a single-user, mainly
+single-device library. Examples included multiple copies sharing an ISBN,
+genre classification, Excel exchange, conflict reports and replacement
+behaviour. Grouping related choices later in the discussions made it
+easier to approve consequential decisions together and defer unnecessary
+complexity.
+
+**Owner observations.** Routine technical approvals and repeated alternatives
+took time when one recommendation would have sufficed. Long conversations
+mixed decisions, execution guidance, validation, corrections and project
+administration. Manual transfers between tools, repeated reading and checks,
+documentation revisions and more technical detail than the owner needed
+added effort.
+
+**Review evidence.** Independent review, owner sample checks and requirement
+traceability helped investigate discrepancies before acceptance. The three
+commits in PR #5 illustrate why the wording and the revision both matter.
+
+-   **Confirmed corrections.** After the initial proposal,
+    [5be47f4](https://github.com/myspace-a/Digital_Library/commit/5be47f4988f46ef73b36619da9cba76e3c80ec3e)
+    already corrected the Feature specification. A lent-out copy still
+    counts as owned (RQ-165). Lent-out and borrowed counts are separate
+    (RQ-166).
+-   **Further corrections.**
+    [086e801](https://github.com/myspace-a/Digital_Library/commit/086e801ac94d45796733a52c947ed1f6b00779c3)
+    clarified cover retrieval conditions (RQ-087), Excel validation and
+    acknowledgement of omitted unknown columns (RQ-021–023), and coordination
+    of protective backups for risky upgrades (RQ-049).
+-   **Approved refinements and scope checks.** Review confirmed that users
+    can inspect import conflicts before a bulk decision (RQ-026). It also
+    confirmed safe shelf deletion or merging (RQ-109) and that RQ-078
+    and RQ-195–197 remain outside R2.
+-   **Possible revision mismatch.** The owner inspected `release-2` before
+    merge. Its difference from the proposed revision may explain the apparent
+    statistics discrepancy. The evidence establishes no single cause for
+    rework, such as a prompt omission or an agent error.
+
+DL-232 records final validation of all 155 R2 requirement mappings across
+17 reviewed Feature specifications against Jira. No material discrepancy
+was recorded at acceptance.
+
+### 5.2 Lessons from P01
+
+**L-017 — Product ownership and technical delegation.** Reserve material
+product, architecture, scope, cost, data protection, recovery and release
+decisions for the owner. Delegate routine, reversible technical choices
+within approved limits. Escalate effects on user experience, business
+rules, data integrity or recovery, security, privacy, service commitments,
+cost, architectural flexibility, prior approvals or authority when material.
+
+**L-018 — Consolidated decisions.** Recommend a coherent solution for
+related choices. Explain material alternatives and trade-offs, seek
+explicit approval for significant decisions together and separate a
+question when its consequences warrant individual discussion.
+
+**L-019 — Advance preparation and selective simulation.** Before substantial
+owner sessions, map decisions, constraints, requirements, dependencies,
+contradictions, likely questions for the owner, scenarios, acceptance
+evidence and delivery risks. Simulate complex rules, dependencies or
+failure cases selectively. Prefer repository evidence, prototypes or tests
+when stronger. Share findings across tools and check whether preparation
+actually helped.
+
+**L-020 — Semantic consistency and change impact.** Before editing, identify
+affected records and the expected business outcome. For complex changes,
+map each approved rule to requirement IDs, Jira issues, GitHub specifications,
+expected meaning and validation evidence. Matching IDs, titles, allocations
+and links cannot show whether two counts should overlap. Check a concrete
+example, such as lending out one owned copy and borrowing another.
+
+**L-021 — Revision-aware validation.** Identify the current target branch,
+temporary branch, PR head and exact commit reviewed. Check proposed changes
+at that revision. After merge, confirm the accepted content at the merged
+revision on the intended target branch. Use a targeted comparison when
+it provides enough assurance.
+
+**L-022 — AI responsibilities and context.** Prefer one primary package
+conversation. Separate preparation, product and architecture decisions,
+investigation, execution, independent review, coordination and learning
+by responsibility. Add chats for specialist input, independence or context
+management when useful. Hand over durable references, approvals, open
+questions and next actions. Keep project records outside chat history
+and offer deeper technical explanations on request.
+
+**L-023 — Owner effort and delivery effectiveness.** Log active owner time
+separately from AI execution, waiting, background preparation and total
+elapsed time. Count approval requests, correction cycles and findings by
+source. Check whether preparation reduces personal effort while preserving
+acceptance quality, allowing for differences in complexity and missing baselines.
+
+### 5.3 Owner-approved P02 pilot
+
+[DL-236 — Pilot an improved AI-assisted working method for R2 work packages](https://myspace-a.atlassian.net/browse/DL-236)
+records approval of Option C **for P02 only**. The Decision remains open
+(In Progress) for evaluation. The pilot has yet to be evaluated and
+**permanent adoption remains undecided**. Product scope, governance and
+authorization requirements remain unchanged.
+
+The [package guide](project-management/R2-PACKAGE-GUIDE.md) defines the first
+mobile interaction outcome as a smartphone journey from shelf selection
+to a saved book with Italian and English labels. Test whether Dots preparation
+and selective journey simulation help the UX specialist consolidate
+recommendations, keep meaningful visual and behavioural choices with the
+owner and reduce routine approvals. Independently verify the result against
+approved choices.
+
+#### Decision levels
+
+| Level | Scope | How to proceed |
+|---|---|---|
+| 1 — Explicit owner decision | Material product or usability choices, scope, cost, privacy, security, data protection, destructive operations, production changes, significant irreversible architecture or exceptions to approvals | Present realistic alternatives, a recommendation and consequences for explicit approval. |
+| 2 — Consolidated owner review | Related architecture or design choices with business or longer-term consequences | Recommend one solution with material alternatives and trade-offs. Seek group approval. |
+| 3 — Delegated technical decisions | Routine implementation, naming, formatting, code organization and reversible choices under approved standards | The responsible agent chooses within authority and reports material assumptions and exceptions. |
+| 4 — Routine execution and verification | Authorized inspection, traceability, link checks, comparisons, tests, evidence and discrepancy reporting | Proceed within existing authorization without repeated approvals. |
+
+These levels grant no additional external permissions. Work depends on
+verified capabilities, connections, permissions and explicit authorization.
+The pilot assumes neither automatic communication between tools nor
+unattended coordination. Jira changes, merges, deployments, spending and
+destructive operations remain subject to existing controls.
+
+#### Responsibilities
+
+| Participant | P02 responsibility |
+|---|---|
+| Project owner | Direct the product, decide material trade-offs, accept risk, control scope and spending, authorize work and accept results. |
+| Project Coaching chat | Track status, dependencies, readiness and priorities. Handle escalations and exceptions. |
+| Dedicated specialist chat | Critique preparation from a business, architecture, UI/UX or QA perspective. Consolidate recommendations and clarify owner decisions. |
+| Dots | Prepare requirements inventories, simulate selected scenarios, check dependencies and consistency, and assemble administrative evidence. Prepare upcoming work where beneficial. |
+| Codex Cloud | Assess repository impact, investigate technical choices, handle implementation details, execute authorized documentation or implementation work, automate checks, correct errors and summarize evidence. |
+| Codex CLI | Develop, debug, investigate environment-specific issues and run local checks where appropriate. |
+| Independent reviewer | Inspect actual changes against approved business rules. Check risks, assumptions and limitations. |
+| Learning and Retrospective chat | Evaluate effectiveness, record significant lessons and assess possible methodology improvements. |
+
+**Package sequence.** Prepare sources and dependencies, identify constraints
+and material decisions, then present a consolidated recommendation. Obtain
+owner approval of decisions and boundaries. Delegate authorized work, have
+the agent validate and correct it, then independently verify in proportion
+to risk. Obtain owner acceptance, complete authorized project updates and
+handover, and capture lessons and evaluation evidence. Simplify steps
+already covered by decisions and authorization.
+
+#### Evaluation after P02
+
+| Measure | P01 reference | Pilot objective |
+|---|---|---|
+| Owner active effort | About five hours across ChatGPT and Codex, owner estimate | Explore a 40–60% reduction for comparable packages |
+| Individual approval interactions | Not measured | Explore at least 60% reduction where measurable |
+| Routine technical approval requests | Observed, unmeasured | Zero |
+| Preventable corrective cycles | Multiple review iterations | At most one |
+| Material discrepancies at acceptance | None recorded | Zero |
+| Automated discrepancies detected | Not measured | Record actual findings |
+| AI review discrepancies detected | Not measured | Record actual findings |
+| Owner discrepancies detected | Sample review contributed to investigation | Record actual findings |
+| Advance preparation usefulness | No comparable baseline | Assess practical value |
+
+These are objectives. P01 was foundational architecture work and may have
+required more effort than later packages. Its estimate cannot be projected
+across R2. P02 differs in complexity and will provide an additional measured
+baseline. Record owner time separately from AI execution. Preserve acceptance
+quality and claim numerical improvements only with comparable measured data.
+
+1.  Did advance preparation reduce owner active effort?
+2.  Did the owner retain control and understanding of significant decisions?
+3.  Should the working method be adopted, modified or discontinued?
+
 ------------------------------------------------------------------------
 
 ## 6. Learning register
@@ -549,6 +726,28 @@ Separate environment strategy from hosting-provider selection. Consider using Cl
                                  master and revise                     in Digital
                                  it in place (DL-37).                  Library.
 
+  L-017          Delegation      Reserve material     Reusable         Initial
+                                 choices for owners.
+
+  L-018          Decisions       Group related        Reusable         Initial
+                                 choices for review.
+
+  L-019          Preparation     Simulate selected    Reusable         Initial
+                                 scenarios early.
+
+  L-020          Change impact   Check rule meaning   Reusable         Initial
+                                 across records.
+
+  L-021          Revision        Check reviewed and   Reusable         Initial
+                                 merged revisions.
+
+  L-022          AI roles        Assign roles and     Reusable         Initial
+                                 limit handovers to
+                                 essential context.
+
+  L-023          Owner effort    Measure active time  Reusable         Initial
+                                 and quality.
+
   -----------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
@@ -569,6 +768,17 @@ review L-011 through L-016 for possible incorporation into the AI
 Development Playbook. Recording a reusable lesson here does not
 formally adopt it as methodology.
 
-**Current status:** Initial baseline created. Further lessons and
-retrospective findings are expected as Digital Library development
-continues.
+**P01 and P02 follow-up (L-017 through L-023).** Apply the
+[learning conversion schema](PROJECT_WORKFLOW.md#64-learning-conversion-schema).
+Keep DL-232 experience here. After P02, the Learning and Retrospective
+chat should assess the evidence in section 5.3 with the owner. Use DL-236
+to record the evaluation and owner decision. Assess whether to update
+the Digital Library ChatGPT Project Instructions,
+`AGENTS.md`, `PROJECT_WORKFLOW.md` or other affected guidance.
+Make permanent changes only after an adoption decision and authorization.
+Separately assess these seven reusable candidates for the AI Development
+Playbook. The pilot alone establishes no general rule.
+
+**Current status:** Initial baseline created. P01 recorded and P02 evaluation
+pending. Further lessons and retrospective findings are expected as
+Digital Library development continues.
