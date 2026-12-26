@@ -2,6 +2,8 @@
 
 Follow the [DL-4 migration and import rules](../../architecture/Data%20Migration%20strategy.md) and the [DL-5 backup and recovery rules](../../architecture/Back%20up%20strategy.md). R2 allows manual file preparation. Automatic R1 conversion is deferred.
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D4–D6.6 header mapping, legacy values and reconciliation.
+
 ## Requirements
 
 All requirements below belong to the Scenario A foundation.
@@ -18,7 +20,7 @@ Start with a complete R1 Excel export. Import the prepared file into an empty R2
 
 [Jira DL-70](https://myspace-a.atlassian.net/browse/DL-70)
 
-Explain field mapping, column renaming and value conversions for manual preparation. Identify unsupported information to exclude, optional fields that may stay empty and defaults for missing mandatory values. Work on a copy.
+Prepare a working copy using D6.6. Document conversions, corrections and excluded unsupported data. Leave optional fields blank where permitted. Fill blank shelves manually with real destinations and report and exclude unresolved rows. Never assign a fallback shelf. Inventory empty R1 shelves separately and add them to the optional sheet or recreate them. Correct ambiguous ownership before import.
 
 <a id="rq-034"></a>
 ### RQ-034 — Preserve original R1 data and independent recovery copies until migration is verified
@@ -32,11 +34,11 @@ Keep the original R1 data, untouched export and independent backup until R2 is c
 
 [Jira DL-72](https://myspace-a.atlassian.net/browse/DL-72)
 
-Allow a full restart from the preserved export after [protected erasure](DL-26-restore-and-disaster-recovery.md#rq-065). Partial resume is unnecessary.
+Allow corrected incremental imports. For a full restart, reimport from the preserved export after [protected erasure](DL-26-restore-and-disaster-recovery.md#rq-065). Partial resume is unnecessary.
 
 <a id="rq-036"></a>
 ### RQ-036 — Support migration verification and reconciliation of the resulting library
 
 [Jira DL-73](https://myspace-a.atlassian.net/browse/DL-73)
 
-Test migration in Test before Production use. Reconcile the resulting library against the source using counts, representative records and the import report.
+Rehearse with synthetic data in Test before Production use. Independently compare source, working file and fresh R2 export under D6.6. Reconcile every row, shelf counts, empty shelves, repeated copies and transformations against the report. Correct discrepancies or obtain explicit acceptance. Reporting exclusions alone does not verify migration.

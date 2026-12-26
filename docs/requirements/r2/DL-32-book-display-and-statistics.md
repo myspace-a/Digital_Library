@@ -1,5 +1,7 @@
 # DL-32 — Book Display and Statistics
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D4–D5 optional author, cover and ownership values.
+
 ## Requirements
 
 All requirements below belong to the Scenario A foundation.
@@ -16,7 +18,7 @@ Show each book's cover thumbnail in lists, using a placeholder when the cover is
 
 [Jira DL-195](https://myspace-a.atlassian.net/browse/DL-195)
 
-Identify each listed book by its title and author.
+Show each title and the author when available. Keep books without an author visible.
 
 <a id="rq-159"></a>
 ### RQ-159 — Display essential book information in the book list
@@ -58,14 +60,14 @@ Count books marked as read and show the result.
 
 [Jira DL-202](https://myspace-a.atlassian.net/browse/DL-202)
 
-Show how many books are marked as owned.
+Count only `owned` and `lent_out` copies as owned. Exclude `borrowed`, `not_owned` and `unknown`.
 
 <a id="rq-166"></a>
-### RQ-166 — Display the number of books on loan
+### RQ-166 — Display separate counts of books lent out and books borrowed
 
 [Jira DL-203](https://myspace-a.atlassian.net/browse/DL-203)
 
-Show how many books are marked as on loan.
+Show **Libri dati in prestito / Books lent out** for `lent_out` only and **Libri presi in prestito / Books borrowed** for `borrowed` only. Lent-out copies also count towards [owned books](#rq-165). Do not combine the counts or track loans.
 
 <a id="rq-167"></a>
 ### RQ-167 — Allow users to show or hide library statistics

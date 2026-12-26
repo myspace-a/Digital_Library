@@ -2,6 +2,8 @@
 
 The [DL-3 storage decision](https://myspace-a.atlassian.net/browse/DL-3) defines the local working copy and its relationship to cloud storage.
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D1–D3 identity and relationships, D7 upgrades and D8 isolation.
+
 ## Requirements
 
 All requirements below belong to the Scenario A foundation.
@@ -32,21 +34,21 @@ Let users access the local library without a network connection.
 
 [Jira DL-41](https://myspace-a.atlassian.net/browse/DL-41)
 
-Give each record a unique identifier that stays the same when its details change. A book's identity is independent of its ISBN.
+Generate UUID v4 identifiers locally for new books and shelves, including new R1 imports. Preserve valid imported R2 IDs and retain identity through edits, moves, restore and sync. Never intentionally reuse deleted IDs. ISBN is optional and non-unique.
 
 <a id="rq-005"></a>
 ### RQ-005 — Maintain valid relationships between library records
 
 [Jira DL-42](https://myspace-a.atlassian.net/browse/DL-42)
 
-Keep references between records valid, including each book's link to its shelf.
+Validate each saved book’s reference to exactly one existing shelf UUID in the same atomic write as the changes.
 
 <a id="rq-006"></a>
 ### RQ-006 — Support database schema versioning and safe upgrades
 
 [Jira DL-43](https://myspace-a.atlassian.net/browse/DL-43)
 
-Track the database schema version and preserve existing data when upgrading the schema.
+Track an independent increasing integer schema version. Validate existing data, apply supported upgrades sequentially and atomically, and verify data and IDs. Abort on failure without erasing data. Refuse writes to newer schemas.
 
 <a id="rq-007"></a>
 ### RQ-007 — Prevent partial database changes during atomic operations
@@ -67,18 +69,18 @@ Distinguish an empty database from unreadable data or exhausted storage. Report 
 
 [Jira DL-46](https://myspace-a.atlassian.net/browse/DL-46)
 
-Keep Test and Production separate, including local libraries, cloud access, synchronisation files and backups.
+Identify the runtime explicitly and isolate Development, preview, Test and Production under D8. Preserve R1 storage. Separate Test and Production origins, cloud access, sync files and backups. Disable cloud operations in unknown runtimes.
 
 <a id="rq-010"></a>
 ### RQ-010 — Protect private library data from unauthorized access or disclosure
 
 [Jira DL-47](https://myspace-a.atlassian.net/browse/DL-47)
 
-Protect private library information against unauthorised access and disclosure on the device and during transfer or storage in the cloud.
+Protect library data on devices, in transit and in private storage. Use HTTPS, restrict device access, keep exported files private and exclude record data from technical logs. Exported bytes are readable without application-layer encryption.
 
 <a id="rq-192"></a>
 ### RQ-192 — Protect cloud synchronization and backup credentials
 
 [Jira DL-229](https://myspace-a.atlassian.net/browse/DL-229)
 
-Protect sync, backup and recovery credentials and tokens from unauthorised use or disclosure. Request only necessary permissions, keep permanent secrets out of public code and prevent leaks in logs, exports and errors. Handle expired or revoked access safely.
+Protect sync, backup and recovery credentials from unauthorised use or disclosure. Request minimum permissions. Keep permanent secrets out of builds and Git, and credentials out of exports, logs and errors. Prefer short-lived access tokens in memory. Never store refresh tokens in ordinary browser storage or collect provider passwords. Stop affected operations on expiry or revocation and request reauthorisation while preserving offline work and backup safeguards.
