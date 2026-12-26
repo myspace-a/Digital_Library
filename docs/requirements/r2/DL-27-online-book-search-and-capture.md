@@ -53,7 +53,7 @@ Let the user check and correct retrieved details before saving the book.
 
 [Jira DL-124](https://myspace-a.atlassian.net/browse/DL-124)
 
-Retrieve available cover images for new books, including through ISBN lookup.
+Preserve supplied cover URLs. When creating a book without a cover, automatically attempt retrieval through the shared lookup service if an ISBN is available and the provider, connectivity and permissions allow it. If retrieval is unavailable or fails, keep the book and show the [placeholder](#rq-088). For Excel imports follow [RQ-029](DL-13-excel-import-and-export.md#rq-029). Never trigger a new cover lookup during replacement, ordinary editing, restore or sync.
 
 <a id="rq-088"></a>
 ### RQ-088 — Display a placeholder when no cover is available

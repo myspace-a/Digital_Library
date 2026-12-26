@@ -36,6 +36,8 @@ Let users create a manual backup at any time through Backup Management. Count it
 
 Back up immediately before synchronisation replaces the entire local library. Apply the same safeguard to complete imports or migrations, bulk deletion and other substantial replacements or removals. Exclude routine individual edits and scheduled backups. Restoration uses the separate [protective export](DL-26-restore-and-disaster-recovery.md#rq-063).
 
+Under [DL-86 Decision 3.6](https://myspace-a.atlassian.net/browse/DL-86), assess potentially risky schema and application upgrades against existing DL-5 safeguards in coordination with [RQ-006](DL-23-local-database-and-data-model.md#rq-006), [RQ-016](DL-24-offline-operation-and-pwa.md#rq-016) and [RQ-017](DL-24-offline-operation-and-pwa.md#rq-017). Apply protective backups where those safeguards require them. This adds no backup trigger or blanket requirement for upgrades. Trigger thresholds and upgrade sequencing remain pending refinement.
+
 <a id="rq-050"></a>
 ### RQ-050 — Support user-owned private provider-independent backup storage
 

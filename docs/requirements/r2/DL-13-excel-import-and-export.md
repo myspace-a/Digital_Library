@@ -34,21 +34,21 @@ Map by supported Italian or English headers in any order. Accept mixed-language 
 
 [Jira DL-58](https://myspace-a.atlassian.net/browse/DL-58)
 
-Require title and shelf text on every book row, even with IDs. Report and exclude incomplete mandatory data. Report unknown columns. Distinguish omitted columns from empty cells and warn of lost information before replacement. Missing controlled values become unspecified. Exclude rows with malformed IDs or unsupported values and report the row, field, original input and reason. Interactive mapping is deferred under RQ-196.
+Require title and shelf text on every book row, even with IDs. Report and exclude incomplete mandatory data. Distinguish omitted columns from empty cells and warn of lost information before replacement. Blank optional text becomes `null`, blank Genre becomes an empty collection (`[]`) and missing controlled fields become `unknown`. Exclude rows with malformed IDs or invalid controlled values, including unsupported genres, and report the row, field, original input and reason. Interactive mapping is deferred under RQ-196.
 
 <a id="rq-022"></a>
 ### RQ-022 — Preview proposed import changes before modifying the library
 
 [Jira DL-59](https://myspace-a.atlassian.net/browse/DL-59)
 
-Preview counts, actions, proposed shelves, conflicts, exclusions, warnings and potential information loss. Before any conflict decision, offer a separate XLSX comparison with source row, book ID, title, field, existing value and incoming value, available even if the user then cancels.
+Preview counts, actions, proposed shelves, conflicts, exclusions, warnings and potential information loss. Identify unknown columns and state that their contents will be omitted. Before any conflict decision, offer a separate XLSX comparison with source row, book ID, title, field, existing value and incoming value, available even if the user then cancels.
 
 <a id="rq-023"></a>
 ### RQ-023 — Require explicit user approval before importing
 
 [Jira DL-60](https://myspace-a.atlassian.net/browse/DL-60)
 
-Wait for the user's explicit approval of the previewed import before changing the library.
+Before changing the library, obtain explicit approval of the previewed import and require the user to acknowledge any omission of unknown columns. Final approval can serve as that acknowledgement if it explicitly identifies the omission. No separate dialog or custom mapping interface is required.
 
 <a id="rq-024"></a>
 ### RQ-024 — Create required new shelves during an approved import
