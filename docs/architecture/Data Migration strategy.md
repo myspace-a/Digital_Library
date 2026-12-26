@@ -4,6 +4,8 @@
 **Status:** APPROVED  
 **Scope:** Migration from Digital Library R1 to R2
 
+**Later refinement (DL-232).** See the [R2 book and shelf model](R2-BOOK-AND-SHELF-MODEL.md). D4–D6 refine §§3–5 and 9. Missing title or shelf text requires manual correction or exclusion. No automatic shelf default applies. Use D6.5 for matching and bulk-only conflict decisions, including comparison export before deciding.
+
 ## 1. Objective
 
 Define a safe, understandable and practical process for transferring existing R1 user data into Digital Library R2.

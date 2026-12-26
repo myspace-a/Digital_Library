@@ -5,6 +5,8 @@
 **Decision:** DL-5 – Backup Strategy  
 **Status:** Requirements agreed; technical feasibility checks remain open.
 
+**Later refinement (DL-232).** See the [R2 book and shelf model](R2-BOOK-AND-SHELF-MODEL.md). D6.7–D8 refine §§3, 6, 9 and 15 with the native snapshot structure, SHA-256 coverage, exact-version recovery and isolation rules. Deterministic bytes, digest encoding, provider permission and technical proof remain pending.
+
 ## 1. Purpose
 
 Define how Digital Library protects users' libraries against accidental data loss, incorrect operations, device loss and local storage problems.

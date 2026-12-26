@@ -2,6 +2,8 @@
 
 Follow the [DL-3 storage decision](https://myspace-a.atlassian.net/browse/DL-3) and the [DL-5 backup and recovery rules](../../architecture/Back%20up%20strategy.md). Protect a differing copy before destructive replacement. The safeguard for overwriting a divergent cloud copy still needs refinement.
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D6.7–D8 sync snapshots, compatibility and access boundaries.
+
 ## Requirements
 
 All requirements below belong to the Scenario A foundation.
@@ -32,14 +34,14 @@ Start synchronisation only at the user's request. Never synchronise in the backg
 
 [Jira DL-78](https://myspace-a.atlassian.net/browse/DL-78)
 
-Compare the local working copy and cloud copy before writing in either direction.
+Block sync from unreadable local data. Validate the sync snapshot and directional compatibility under D6.7–D7. Compare actual datasets before writing in either direction. A snapshot ID cannot establish which copy to use.
 
 <a id="rq-042"></a>
 ### RQ-042 — Present differences and allow user-controlled synchronization direction or cancellation
 
 [Jira DL-79](https://myspace-a.atlassian.net/browse/DL-79)
 
-When copies differ, show a comparison and let the user upload the local copy, replace local data with the cloud copy or cancel. Never choose by timestamp or record count, or merge records automatically.
+When copies differ, show a comparison and let the user upload the local copy, replace local data with the cloud copy or cancel. Never choose by timestamp or record count. Never merge.
 
 <a id="rq-043"></a>
 ### RQ-043 — Apply the approved backup safeguard before destructive local replacement
@@ -53,7 +55,7 @@ Apply the [backup safeguard](DL-25-backup-management.md#rq-057) before replacing
 
 [Jira DL-81](https://myspace-a.atlassian.net/browse/DL-81)
 
-Apply a downloaded replacement atomically. Preserve the previous local library on failure or interruption.
+Apply downloaded library data atomically, preserving permanent URLs and installation-local settings. Preserve the previous local library on failure or interruption.
 
 <a id="rq-045"></a>
 ### RQ-045 — Report synchronization outcomes and errors

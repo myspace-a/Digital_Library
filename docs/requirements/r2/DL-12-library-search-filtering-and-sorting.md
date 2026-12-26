@@ -1,5 +1,7 @@
 # DL-12 — Library Search, Filtering and Sorting
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D4–D5 series grouping and volume ordering.
+
 ## Requirements
 
 Scenario B adds [RQ-155](#rq-155), [RQ-156](#rq-156). The remaining requirements belong to the Scenario A foundation.
@@ -100,4 +102,4 @@ Offer an additional sort order by author, then series, then book title. Preserve
 
 [Jira DL-193](https://myspace-a.atlassian.net/browse/DL-193)
 
-Offer grouping by author with series groups within each author. Preserve existing grouping choices.
+Within each author, group trimmed series names case-insensitively while preserving original text. Keep books without author or series accessible. Preserve existing grouping choices.

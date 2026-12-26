@@ -8,6 +8,8 @@
 
 Each Feature lists its Scenario B additions separately from the foundation where applicable. These initial specifications support progressive [refinement and approval](../../JIRA_ISSUE_USAGE.md#9-sources-of-truth-and-update-process). Inclusion alone does not establish implementation or verification.
 
+The [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) (DL-232 · P01) defines shared identity, fields, exchange, recovery and isolation rules. Start with its diagram and three review cases.
+
 ## DL-8 — Foundation and Architecture
 
 - [DL-23 — Local Database and Data Model](DL-23-local-database-and-data-model.md)

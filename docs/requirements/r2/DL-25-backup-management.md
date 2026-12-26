@@ -2,6 +2,8 @@
 
 Apply the [DL-5 backup and recovery rules](../../architecture/Back%20up%20strategy.md) with one primary provider. Cloudflare R2 backup and multiple active providers, including partial-success handling, are deferred.
 
+See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D6.7–D8 native snapshots, compatibility and provider boundaries.
+
 ## Requirements
 
 All requirements below belong to the Scenario A foundation.
@@ -11,14 +13,14 @@ All requirements below belong to the Scenario A foundation.
 
 [Jira DL-83](https://myspace-a.atlassian.net/browse/DL-83)
 
-Each native backup must contain a complete snapshot restorable on its own, independently of synchronisation, Excel exports and earlier backups.
+Create a complete independent D6.7–D6.8 JSON snapshot of permanent library data. Preserve IDs, shelf links, empty shelves and cover URLs. Exclude installation-local settings and caches. Recovery must be independent of sync, Excel and prior backups.
 
 <a id="rq-047"></a>
 ### RQ-047 — Identify application version and backup-format version in each backup
 
 [Jira DL-84](https://myspace-a.atlassian.net/browse/DL-84)
 
-Record both the application version that created the backup and the version of the native backup format.
+Record the exact producing application version and independent backup format version alongside the other common metadata, backupId and backupReason. Follow D7 for compatibility.
 
 <a id="rq-048"></a>
 ### RQ-048 — Allow users to create manual backups
