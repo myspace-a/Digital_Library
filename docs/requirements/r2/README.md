@@ -10,6 +10,8 @@ Each Feature lists its Scenario B additions separately from the foundation where
 
 The [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) (DL-232 · P01) defines shared identity, fields, exchange, recovery and isolation rules. Start with its diagram and three review cases.
 
+For P02, follow the [shared mobile patterns and bilingual storyboard](DL-10-application-layout-and-navigation.md#p02) or open the [approved B8 prototype guide](../../prototypes/r2/README.md) for local review.
+
 ## DL-8 — Foundation and Architecture
 
 - [DL-23 — Local Database and Data Model](DL-23-local-database-and-data-model.md)

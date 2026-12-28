@@ -48,6 +48,10 @@ Fill available details without inventing missing values. Apply the model’s lan
 
 Let the user check and correct retrieved details before saving the book.
 
+Start [title search](#rq-081), [ISBN lookup](#rq-082) or [scanning](#rq-083) only on request. Let users [compare matches](#rq-084) and review [conflicts](#rq-093) before [applying values](#rq-085). Preserve manual changes unless the user chooses replacement. Keep [automatic cover retrieval](#rq-087) separate. [Publisher](#rq-089) and [series and volume retrieval](#rq-090) remain in B.
+
+**Check** a delayed response after each of a new query, changed title, changed ISBN and draft closure. Ignore obsolete results, including after opening another draft. Change the author during a valid lookup and check that applying other fields leaves that edit intact.
+
 <a id="rq-087"></a>
 ### RQ-087 — Retrieve available book cover images
 
@@ -110,6 +114,8 @@ Keep requests within the provider's quotas, terms of use and service limits.
 [Jira DL-133](https://myspace-a.atlassian.net/browse/DL-133)
 
 Handle timeouts, failures and unavailable services while keeping manual book creation available.
+
+Explain waits and failures in the selected language. While waiting, after a timeout, with the camera denied or [without connectivity](DL-24-offline-operation-and-pwa.md#rq-013), keep entries editable and allow [offline saving](DL-24-offline-operation-and-pwa.md#rq-012). Check that a missing or uncached cover uses a [placeholder](#rq-088) when unavailable. Preserve valid cached images. Apply [credential](#rq-094), [quota](#rq-095) and [privacy](#rq-097) limits. Simulations approve no provider or integration.
 
 <a id="rq-097"></a>
 ### RQ-097 — Preserve user privacy when communicating with external providers

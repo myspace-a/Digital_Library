@@ -13,6 +13,12 @@ Scenario B adds [RQ-113](#rq-113). The remaining requirements belong to the Scen
 
 Let users create shelves to organise their books.
 
+During [book entry](DL-11-core-book-management.md#rq-067), offer shelf creation even when there are no shelves. Preserve the draft, [validate the name](#rq-110) and explain before explicit Save that the shelf persists independently. Select the new shelf for this draft once saved.
+
+**Check** from an empty library. Enter a title, save **Casa** inline and confirm that the title remains and Casa is selected. Reject a second shelf named “ casa ”. [Discard the book](DL-10-application-layout-and-navigation.md#rq-138). Expect one empty shelf, zero books and no book success message.
+
+Keep [rename](#rq-108), [safe deletion](#rq-109), [merge confirmation](#rq-111) and [atomic reassignment and backup](#rq-112) rules. [Rename gesture protection](#rq-113) remains in B.
+
 <a id="rq-108"></a>
 ### RQ-108 — Rename existing shelves
 
