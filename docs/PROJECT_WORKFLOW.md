@@ -348,6 +348,23 @@ Important conclusions reached in ChatGPT should be transferred to Jira or GitHub
 
 ---
 
+### Owner decisions and delegation (DL-236)
+
+Group decisions by their consequences for the owner, including during
+coaching and retrospectives. Explain the reason and trade-off briefly.
+
+- **L1** Obtain explicit approval for material product, scope, architecture,
+  cost, privacy, security, data protection, destructive, production or
+  hard-to-reverse decisions and exceptions to approved boundaries.
+- **L2** Bring related design or technical choices with lasting consequences
+  to one owner review with a recommendation and meaningful alternatives.
+- **L3** Resolve routine reversible technical details within approved scope.
+- **L4** Carry out authorised inspection, execution, checks and evidence
+  preparation. Escalate material conflicts or missing authority.
+
+These levels grant no new permissions. Preserve owner acceptance and all
+existing authorisations for external changes, merges and releases.
+
 ## 4.4 Coding Agent / Codex Cloud and CLI
 
 ### Objective
@@ -396,6 +413,25 @@ One ChatGPT conversation or Jira issue may lead to several Codex tasks.
 A task does not automatically require a dedicated GitHub branch. Follow the
 branching and review strategy in section 13 (DL-7), taking account of the
 complexity and risk of the change.
+
+### Execution route and independent review
+
+1. Stay in the primary session when authorised and able to perform the
+   work safely, inspect the diff and validate the result. Confirm capabilities
+   for the actual operation, including binary assets or PRs when required.
+2. Otherwise use Codex Cloud for repository tasks or CLI for local development
+   and debugging. Give a short brief with exact repository references.
+3. For missing inputs attach one versioned Markdown brief or ZIP containing
+   instructions, approved decisions, open points and required assets. Verify
+   the contents and check hashes for frozen evidence before editing.
+4. Use conversation references for background only. Verify access to files
+   explicitly. Use a detailed manual handover only if simpler routes fail.
+
+The executor checks the diff, fixes in-scope discrepancies and reruns checks.
+Independently compare the actual revision and evidence with approved decisions,
+acceptance criteria and protected boundaries. A separate chat is optional.
+Report limitations, remaining risks and material exceptions for owner acceptance.
+Distinguish local work, remote publication, merge, deployment and acceptance.
 
 ### ChatGPT-to-Codex handover
 
@@ -605,7 +641,21 @@ This prevents a project-specific decision from automatically becoming a universa
 
 # 7. ChatGPT Conversation Structure
 
-ChatGPT conversations should have clearly defined responsibilities.
+Use one primary chat per package through acceptance. Sections 7.1–7.8
+describe roles. Add a specialist or execution chat only for a clear benefit.
+Use Dots selectively for advance research or realistic simulations when
+access is confirmed and the expected benefit justifies the effort.
+
+The receiving session retrieves Jira status and decisions plus GitHub
+specifications and evidence. A short start or completion message should
+identify the package, issue, branch or PR and next authorised action.
+The originating session preserves missing context such as reasons, open
+questions and exact approved asset versions. Flag stale or conflicting records.
+
+Focus owner involvement on architectural trade-offs, realistic UI journeys,
+business rules and exceptions for requirements, provider eligibility, privacy,
+cost and independent recovery for feasibility, functional acceptance for builds,
+user testing and material defects for QA, and explicit release authorisation.
 
 A single large conversation should not become the permanent container for all project knowledge.
 
@@ -756,10 +806,10 @@ Approved Requirement
 Build Chat
         │
         ▼
-Execution prompt (section 4.4)
+Approved scope (section 4.4)
         │
         ▼
-Codex Cloud or CLI
+Authorised session or Codex
         │
         ▼
 Repository changes
@@ -802,7 +852,16 @@ Bugs discovered during QA should be recorded in Jira.
 
 ### Purpose
 
-Captures lessons from the development experience.
+Capture significant lessons at package closure. Consolidate at milestones,
+after material incidents or when recurring friction warrants a change.
+
+Once per package, estimate active owner minutes for decisions, administration
+and transfer, and technical validation separately. Count material approvals,
+routine approval requests, preventable correction cycles and unresolved material
+discrepancies. Note significant findings by source and whether preparation
+helped. Separate planned refinement from rework. Mark missing measures unknown.
+Record AI waiting separately only when useful. Retain the 99-hour roadmap
+estimate until the planned review after M1.
 
 ### Typical topics
 
@@ -1129,6 +1188,21 @@ The project must document:
 Production data must not be unnecessarily exposed to development or testing.
 
 ### 14.1 Current Digital Library Environment Configuration
+
+**Before publication (DL-236).** Before creating a remote branch, pushing
+or opening a PR, the executor checks the target, build triggers, output
+directory, exposure of existing and changed files, access controls and
+cleanup route. Assume root publication until isolation is verified. A
+documentation change can publish the entire tree. Verify any required
+exclusion before the triggering action. If exposure exceeds authorisation
+or a required safeguard cannot be enforced, stop locally and report the gap.
+The coordinator checks revision-specific evidence, automates repeatable
+checks where practical and escalates residual risk to the owner. Check
+direct URLs as well as the homepage when exposure matters.
+
+[DL-238](https://myspace-a.atlassian.net/browse/DL-238) tracks application-only
+`dist/` isolation first in P06. Reassess timing before executable P05
+deployment. Production isolation requires separate approval and verification.
 
 The current Digital Library R2 environment strategy, approved under Jira decision DL-2, is:
 

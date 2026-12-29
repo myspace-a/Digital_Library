@@ -3,7 +3,7 @@
 ## Purpose and scope
 
 These instructions apply to documentation and implementation work throughout
-this repository in Codex Cloud and Codex CLI. The project owner approves
+this repository in authorised sessions, including Codex Cloud and CLI. The project owner approves
 product, architecture and project decisions. ChatGPT supports analysis and
 review. Agents carry out controlled repository changes.
 
@@ -49,6 +49,12 @@ GitHub is authoritative for code, detailed specifications and stable documentati
   unnecessary dependencies, refactoring and formatting changes.
 - Report additional opportunities separately for approval.
 
+Apply [the working method](docs/PROJECT_WORKFLOW.md#43-chatgpt) in every role.
+Group consequential choices for owner review (L1–L2). Resolve reversible
+details and run authorised checks (L3–L4) without serial approval requests.
+Verify the actual inputs, permissions and revision. A chat reference or
+isolated approval cannot establish scope.
+
 ## Documentation changes
 
 - Update the authoritative document instead of creating duplicates. Preserve
@@ -89,6 +95,9 @@ GitHub is authoritative for code, detailed specifications and stable documentati
 - Keep unrelated work separate. Include applicable Jira keys and requirement
   IDs in change descriptions. Report unresolved decisions, conflicts and
   validation limitations.
+- Before remote branch creation, push or PR, apply section 14.1 even for
+  documentation. Check triggers and the complete published output. Stop
+  before publication if safeguards or required permissions are missing.
 - Require explicit project-owner authorisation before every PR merge. Never
   commit directly to `main`, force-push or delete either permanent branch.
   Obtain explicit authorisation before destructive Git operations.
@@ -105,6 +114,8 @@ GitHub is authoritative for code, detailed specifications and stable documentati
 - For documentation, check consistency, links and the complete diff against
   the intended base. For the HTML, CSS and JavaScript PWA, exercise affected
   flows in a browser and check offline reloads when caching changes.
+- Correct in-scope findings and rerun affected checks. Provide the exact
+  revision, diff and evidence for independent review against approved scope.
 - Report observed results, including failures and checks omitted or blocked
   with reasons. Never claim a pass without evidence. Distinguish implementation
   completion from verification and owner acceptance.
