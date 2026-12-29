@@ -1,7 +1,7 @@
 # Digital Library --- Learnings & Retrospective
 
-**Document status:** P01 recorded, P02 evaluation pending\
-**Last updated:** 2026-12-26\
+**Document status:** P02 evaluated, working method approved\
+**Last updated:** 2026-12-29\
 **Purpose:** Capture project learnings, reflect on what worked and what
 did not, and build a reusable approach for future AI-assisted software
 projects.
@@ -559,10 +559,8 @@ acceptance quality, allowing for differences in complexity and missing baselines
 ### 5.3 Owner-approved P02 pilot
 
 [DL-236 — Pilot an improved AI-assisted working method for R2 work packages](https://myspace-a.atlassian.net/browse/DL-236)
-records approval of Option C **for P02 only**. The Decision remains open
-(In Progress) for evaluation. The pilot has yet to be evaluated and
-**permanent adoption remains undecided**. Product scope, governance and
-authorization requirements remain unchanged.
+originally approved Option C for P02 only. This section preserves the
+pilot design and measures. Section 5.4 records the adoption decision.
 
 The [package guide](project-management/R2-PACKAGE-GUIDE.md) defines the first
 mobile interaction outcome as a smartphone journey from shelf selection
@@ -631,6 +629,47 @@ quality and claim numerical improvements only with comparable measured data.
 1.  Did advance preparation reduce owner active effort?
 2.  Did the owner retain control and understanding of significant decisions?
 3.  Should the working method be adopted, modified or discontinued?
+
+------------------------------------------------------------------------
+
+### 5.4 P02 evaluation and owner decision — 29 December 2026
+
+The owner approved **Option B, adopt with improvements**, following
+[DL-237](https://myspace-a.atlassian.net/browse/DL-237) and
+[PR #7](https://github.com/myspace-a/Digital_Library/pull/7). See
+[workflow sections 4, 7 and 14](PROJECT_WORKFLOW.md) for operating rules.
+
+Owner estimates were 45, at most 15, 15 and about 70 active minutes across
+P02.1–4. About 145 minutes versus 300 for P01 suggests a 52% reduction,
+within the indicative range. Different deliverables prevent attribution or
+extrapolation. About 40 minutes included both transfer and deployment checks.
+Their split and total AI waiting time are unknown.
+
+Three consolidated design stages and final acceptance kept meaningful
+choices with the owner. No routine technical approvals were reported through
+B8. The 60% reduction in interactions cannot be scored without a P01 count.
+Neither the one-cycle correction target nor complete counts of automated,
+AI and owner findings can be scored. Independent checks covered 83 entries,
+163 references and 15 Jira updates. No material design or documentation
+discrepancy remained at acceptance. Functional verification is separate.
+
+- **L-024 — Approval effort.** The retrospective itself repeated P01's
+  serial reviews. Group by owner impact, delegate routine details and
+  preserve the reason for material decisions.
+- **L-025 — Realistic review.** The 1,000-book simulation exposed lost
+  scrolling context. Phone review removed a redundant menu. Both were
+  productive refinements. Compare prototypes with earlier approved behaviour
+  before review, as B8 had to reunite browsing and entry. The Dots checklist
+  helped, but seven transcripts were unavailable and time saved is unknown.
+- **L-026 — Handover evidence.** Early messages were available in one
+  session while other references supplied excerpts or an empty preview.
+  Direct ZIP attachment allowed 22 checksums to be verified. A single text
+  commit did not establish binary or PR support. Check each required operation.
+  These observations concern one case.
+- **L-027 — Publication.** The intended safeguard failed to prevent a
+  preview exposing B8. The owner accepted temporary Test exposure. The
+  R1 homepage remained and Production was unchanged. Homepage checks alone
+  cannot establish direct URL or cache isolation. Follow DL-238.
 
 ------------------------------------------------------------------------
 
@@ -748,6 +787,14 @@ Separate environment strategy from hosting-provider selection. Consider using Cl
   L-023          Owner effort    Measure active time  Reusable         Initial
                                  and quality.
 
+  L-024          Owner reviews   Group by impact.    Reusable         Adopted
+
+  L-025          UX simulation   Check full flows.   Reusable         Adopted
+
+  L-026          Handover        Verify inputs.      Reusable         Adopted
+
+  L-027          Publication     Check exposure.     Reusable         Adopted
+
   -----------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
@@ -768,17 +815,8 @@ review L-011 through L-016 for possible incorporation into the AI
 Development Playbook. Recording a reusable lesson here does not
 formally adopt it as methodology.
 
-**P01 and P02 follow-up (L-017 through L-023).** Apply the
+**P01 and P02 follow-up (L-017 through L-027).** Apply the
 [learning conversion schema](PROJECT_WORKFLOW.md#64-learning-conversion-schema).
-Keep DL-232 experience here. After P02, the Learning and Retrospective
-chat should assess the evidence in section 5.3 with the owner. Use DL-236
-to record the evaluation and owner decision. Assess whether to update
-the Digital Library ChatGPT Project Instructions,
-`AGENTS.md`, `PROJECT_WORKFLOW.md` or other affected guidance.
-Make permanent changes only after an adoption decision and authorization.
-Separately assess these seven reusable candidates for the AI Development
-Playbook. The pilot alone establishes no general rule.
-
-**Current status:** Initial baseline created. P01 recorded and P02 evaluation
-pending. Further lessons and retrospective findings are expected as
-Digital Library development continues.
+Consider impact-based approvals, explicit handover evidence and pre-publication
+checks separately for the AI Development Playbook. Project adoption does
+not change that repository.
