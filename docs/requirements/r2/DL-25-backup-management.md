@@ -46,11 +46,13 @@ Under [DL-86 Decision 3.6](https://myspace-a.atlassian.net/browse/DL-86), assess
 Store backups privately under the user's control, independently of deployment resources. Rely on provider security without requiring additional application encryption.
 
 <a id="rq-051"></a>
-### RQ-051 — Support Google Drive as an intended backup provider subject to technical feasibility
+### RQ-051 — Prefer Dropbox Basic for private backup development and testing, subject to production eligibility
 
 [Jira DL-88](https://myspace-a.atlassian.net/browse/DL-88)
 
-Google Drive is the intended primary provider, subject to demonstrating private storage, appropriate permissions and consent, and independent retrieval.
+Use Dropbox Basic as the preferred candidate for the single primary backup provider in development and Test. Demonstrate private storage, appropriate permissions and consent, and independent retrieval. Resolve Dropbox policy eligibility before production adoption.
+
+Google Drive remains a conditional alternative. Keep Drive API backup blocked unless Google grants express prior written consent. See the [P03 evidence and remaining checks](../../testing/r2/M0.md).
 
 <a id="rq-054"></a>
 ### RQ-054 — Retain the five most recent valid backups per provider

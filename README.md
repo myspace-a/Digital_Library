@@ -35,7 +35,7 @@ After R2, the project owner may consider Scenario C enhancements individually. N
 
 - **Current implementation.** Static HTML, CSS and JavaScript use browser `localStorage` for books and shelves. A web app manifest and service worker support installation and offline use. SheetJS handles Excel files, and Google Drive provides manual sync.
 - **Approved R2 design.** [DL-3](https://myspace-a.atlassian.net/browse/DL-3) specifies IndexedDB as the local working database and a provider-independent cloud file for sync and recovery. Users initiate sync, compare differing copies and choose which to keep or cancel. Historical backups remain separate. R1 migration uses a validated Excel preview and an all-or-nothing import.
-- **Still open.** The detailed [sync design (DL-14)](https://myspace-a.atlassian.net/browse/DL-14), secure provider authentication, Google Drive backup feasibility and independent recovery on another device need further work.
+- **R2 provider decision.** [P03](docs/testing/r2/M0.md) selected Dropbox Basic for development and Test as the preferred backup and manual sync provider. Production eligibility, secure reconnection, [sync safeguards (DL-14)](https://myspace-a.atlassian.net/browse/DL-14) and full cross-device recovery remain open.
 
 ## Getting Started
 
