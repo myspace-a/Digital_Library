@@ -28,7 +28,13 @@ The implementation should avoid unnecessary complexity. Full backups and familia
 
 On 20 December 2026 the project owner approved the [DL-5](https://myspace-a.atlassian.net/browse/DL-5) delivery amendment under [DL-37](https://myspace-a.atlassian.net/browse/DL-37) Decision 4 (SR-01). The amendment changes delivery timing only.
 
-Release 2 must support **one primary backup provider**. Google Drive is the candidate, subject to technical feasibility, including Google's policies on automatic backups (§14). The core backup process must remain provider-independent so that other providers can be integrated without redesigning it.
+Release 2 must support **one primary backup provider**. The core backup process must remain provider-independent so that other providers can be integrated without redesigning it.
+
+On 30 December 2026 the owner accepted the [P03 feasibility findings](../testing/r2/M0.md) under [DL-239](https://myspace-a.atlassian.net/browse/DL-239). **Dropbox Basic is preferred for development and Test** for both private backup and manual synchronisation. Resolve Dropbox policy eligibility before production adoption. Release authorisation remains separate.
+
+Google Drive remains a conditional alternative. The [Drive API terms](https://developers.google.com/workspace/drive/api/terms) require Google's express prior written consent to back up application content to Drive. No such consent is recorded. This covers both manual and automatic API backups. Assess genuine manual synchronisation separately under [RQ-038](../requirements/r2/DL-14-cloud-synchronisation.md#rq-038).
+
+Live Cloudflare R2 investigation is suspended because activation requested payment details. The temporary same-account exception in DL-239 applies only to synthetic P03 experiments. Review it before P15. It does not change §2.1 or bring RQ-052 into scope.
 
 Two Scenario C enhancements are deferred beyond R2, with no commitment to a future release.
 
@@ -278,7 +284,7 @@ DL-5 defines backup protection around these operations; it does not redesign the
 
 Investigate each open question before finalising the relevant implementation. The deferred Cloudflare R2 question does not block Release 2.
 
-1. **Google Drive:** Does Google's current API policy permit the intended automatic backup integration, and what permissions and consent are required?
+1. **Dropbox Basic.** Confirm the eligibility of browser-local backup and manual sync under the [acceptable use policy](https://www.dropbox.com/acceptable_use). Resolve user consent, privacy obligations and applicable developer production status under the [developer terms](https://www.dropbox.com/developers/reference/tos).
 2. **Cloudflare R2 (deferred with RQ-052):** What is the simplest secure architecture for each user to own and manage their own R2 storage and Worker?
 3. **Provider authentication:** How can credentials and access permissions be managed securely without exposing permanent secrets in the PWA?
 4. **Provider capabilities:** Can the proposed primary provider support the required file listing, download, upload, deletion and retention operations?
@@ -311,7 +317,7 @@ Digital Library R2 will use a user-owned, provider-independent backup architectu
 The core principles are:
 
 - Complete, independently restorable native backups.
-- One optional primary backup provider, with Google Drive subject to feasibility.
+- One optional primary backup provider. Dropbox Basic is preferred for development and Test, with production eligibility unresolved.
 - The five most recent valid backups, with validation before retention deletion.
 - Automatic backups before risky operations, plus manual backups on demand.
 - Backup history independent of synchronisation.

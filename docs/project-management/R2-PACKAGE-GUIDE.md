@@ -25,7 +25,7 @@ after P21 acceptance.
 |---|---|---|---|
 | P01 Model | Roadmap approved | Architecture | Book/shelf diagram and three cases: rename, no ISBN, blank legacy shelf |
 | P02 Mobile patterns | Sketch can start early; reconcile with P01 before P06 | UI/UX | Phone journey from shelf selection to saved book, with IT/EN labels |
-| P03 Provider feasibility | Suitability research can start early; integration proof needs isolated Test configuration | Architecture | Document eligibility, privacy and independent retrieval questions and evidence |
+| P03 Provider feasibility | Suitability research can start early; integration proof needs isolated Test configuration | Architecture | Review [M0 provider evidence](../testing/r2/M0.md), privacy, independent retrieval and outstanding eligibility checks |
 | P04 Metadata feasibility | Sample comparison can start early; mapping depends on model | DL-27 refinement | Compare editions and missing fields on a varied sample; expand toward 30–50 books |
 | P05 Local database | P01 and isolation rules | Build | Save and retrieve a disposable record with its stable identity |
 | P06 Books and shelves | P02 and P05 | Build across Features | Add one book to an existing shelf and find it on the phone |

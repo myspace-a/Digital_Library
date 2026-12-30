@@ -13,7 +13,7 @@ All requirements below belong to the Scenario A foundation.
 
 [Jira DL-75](https://myspace-a.atlassian.net/browse/DL-75)
 
-Let users connect to private cloud file storage for synchronisation across devices. Google Drive is the first candidate, subject to safe access.
+Let users connect to private cloud file storage for synchronisation across devices. Prefer Dropbox Basic for development and Test under [DL-239](../../testing/r2/M0.md). Require secure authorisation and connection management under [RQ-192](DL-23-local-database-and-data-model.md#rq-192). Keep user-initiated sync separate from backup history. Resolve Dropbox eligibility before production adoption. Assess Google Drive manual sync independently if reconsidered.
 
 <a id="rq-039"></a>
 ### RQ-039 — Maintain a provider-independent synchronization architecture
