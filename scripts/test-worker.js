@@ -6,8 +6,6 @@ if (!testHost.test(location.hostname) && !['localhost', '127.0.0.1'].includes(lo
 const paths = __ASSETS__;
 const prefix = 'dl-test-shell-';
 const current = prefix + '__VERSION__';
-const spreadsheet = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(current);
   await cache.addAll(paths.map(path => new Request(path, {cache:'reload'})));
@@ -32,17 +30,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== location.origin) {
-    if (request.url === spreadsheet) event.respondWith((async () => {
-      const cache = await caches.open(current);
-      const saved = await cache.match(request);
-      if (saved) return saved;
-      const response = await fetch(request);
-      if (response.ok || response.type === 'opaque') await cache.put(request,response.clone());
-      return response;
-    })());
-    return;
-  }
+  if (url.origin !== location.origin) return;
   // Let reviewers inspect the deployed worker without caching its script.
   if (url.pathname === '/service-worker.js') return;
   if (!paths.includes(url.pathname)) {
