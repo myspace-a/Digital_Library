@@ -296,6 +296,32 @@ Use HTTPS, private user-controlled provider storage, restricted device access an
 
 Send only necessary lookup inputs to permitted catalogue providers. Never send the complete library, shelf assignments, reading history or ownership details to catalogue services. Restrict technical logs to necessary version, environment, operation, counts and sanitised errors. Exclude credentials, tokens, private record data, complete files and sensitive provider responses. Protect user-requested reports separately. P03 must establish provider eligibility, narrow access, independent retrieval and isolated evidence. Google Drive backup permission remains unresolved independently of sync. No provider, backend or credential mechanism is approved by this model.
 
+## P05 local implementation · DL-241
+
+The [database module](../../src/r2/database.js) implements the Scenario A working
+copy for D1–D3 and D8. [M1 evidence](../testing/r2/M1.md) records local validation.
+It is independent of the R1 entry point, service worker, providers and UI.
+
+- Schema 1 uses books and shelves keyed by id. The runtime selects the D8 database
+  name from the current URL. Production and unknown locations refuse access in P05.
+- Await `read()` for a validated snapshot with books and shelves arrays. Await
+  `write(changes)` for the committed rows in request order. Each change has op
+  (addShelf, editShelf, addBook or editBook) and data. Edits require a separate id.
+  Creates generate IDs internally. Save a new shelf first to obtain its ID.
+- Each write copies the submitted batch, checks the existing snapshot, then applies
+  changes in one read-write transaction spanning both stores. Validation scans
+  the full library for simplicity. Measure on representative mobile data before
+  optimising. Do not use this creation API to import or restore existing IDs.
+- The module accepts the Scenario A fields above, uses manual defaults and rejects
+  unsupported fields. Pass null to clear optional text. Blank ISBN becomes null.
+  ISBN warnings, translations and confirmations belong to user-facing workflows.
+- Handle LibraryError by its message code. INVALID, DUPLICATE_ID and DUPLICATE_SHELF
+  reject input. UNAVAILABLE, UNREADABLE, NEWER_SCHEMA, QUOTA and ABORTED require
+  stopping the affected operation. Preserve drafts and existing data. Never present
+  a failed read as an empty library. No deletion, automatic repair or upgrade path
+  is exposed. P06 should use this shared boundary and extend it for approved
+  shelf actions with their safeguards and rollback tests.
+
 ## Review and validation handoff
 
 | Work | Required evidence before claiming success |
