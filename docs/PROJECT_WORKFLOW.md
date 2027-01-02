@@ -1200,9 +1200,27 @@ The coordinator checks revision-specific evidence, automates repeatable
 checks where practical and escalates residual risk to the owner. Check
 direct URLs as well as the homepage when exposure matters.
 
-[DL-238](https://myspace-a.atlassian.net/browse/DL-238) tracks application-only
-`dist/` isolation first in P06. Reassess timing before executable P05
-deployment. Production isolation requires separate approval and verification.
+[DL-238](https://myspace-a.atlassian.net/browse/DL-238) was brought forward
+by owner decision P05.2 on 2 January 2027, before remote publication of P05.
+This changes sequencing only. Production isolation requires separate approval
+and verification. Keep P05 local until the deployment checks below pass.
+
+**Cloudflare candidate, pending live verification.** Build from the repository
+root with `node scripts/build-test.mjs`, output `dist`. Only the generated Test
+shell, script, stylesheet, manifest, two icons and worker belong in the output.
+The proposed Test build omits Drive sign-in and the inherited Google Books key.
+Do not use it for Production. Review all new public assets explicitly. Keep
+source, tests, design evidence and development files outside the allowlist.
+
+Run `python tests/dl238/check.py` with Node 24, Python 3 and Playwright Chromium
+installed. Set P05_CHROMIUM to a compatible executable when needed. Use synthetic
+data. Confirm direct file exclusions on an authenticated preview and public Test,
+including B8 HTML, a screenshot and this document. Compare bodies even for HTTP
+200 responses. Test fresh and previously cached browsers online and offline.
+Wait for the new worker to control the page. A stale offline client can retain
+old responses until it reconnects and updates. Check old deployment URLs separately.
+Repeat after application-only and documentation-only changes. Record the running
+commit, build triggers, output, access checks and remaining gaps in M1 evidence.
 
 The current Digital Library R2 environment strategy, approved under Jira decision DL-2, is:
 
