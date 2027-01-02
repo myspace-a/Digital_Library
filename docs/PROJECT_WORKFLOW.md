@@ -1219,6 +1219,10 @@ including B8 HTML, a screenshot and this document. Compare bodies even for HTTP
 200 responses. Test fresh and previously cached browsers online and offline.
 Wait for the new worker to control the page. A stale offline client can retain
 old responses until it reconnects and updates. Check old deployment URLs separately.
+Check the deployment origin before the application controls the browser, then
+repeat with the worker active. A worker-generated denial alone does not establish
+origin isolation. Compare the build identifier in the Pages log with the local
+build and check the number of files uploaded and reused.
 Repeat after application-only and documentation-only changes. Record the running
 commit, build triggers, output, access checks and remaining gaps in M1 evidence.
 
