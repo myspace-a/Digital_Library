@@ -1200,15 +1200,28 @@ The coordinator checks revision-specific evidence, automates repeatable
 checks where practical and escalates residual risk to the owner. Check
 direct URLs as well as the homepage when exposure matters.
 
-[DL-238](https://myspace-a.atlassian.net/browse/DL-238) was brought forward
-by owner decision P05.2 on 2 January 2027, before remote publication of P05.
-This changes sequencing only. Production isolation requires separate approval
-and verification. Keep P05 local until the deployment checks below pass.
+**P05.4 · Controlled publication, approved 2 January 2027.** The owner brought
+[DL-238](https://myspace-a.atlassian.net/browse/DL-238) forward under P05.2.
+P05.4 supersedes the requirement for all historical cache exclusions to pass
+before [DL-241](https://myspace-a.atlassian.net/browse/DL-241) publication.
+Publish P05 on a dedicated GitHub branch after verifying that publication
+cannot trigger a deployment. Obtain separate owner authority for merge,
+controlled Test deployment, acceptance and closure.
 
-**Cloudflare candidate, pending live verification.** Build from the repository
-root with `node scripts/build-test.mjs`, output `dist`. Only the generated Test
-shell, script, stylesheet, manifest, two icons and worker belong in the output.
-The proposed Test build omits Drive sign-in and the inherited Google Books key.
+Repeat the [M1 direct checks](testing/r2/M1.md) during Test validation.
+If all exclusions pass, prepare DL-238 for closure. Unchanged historical
+responses without sensitive information, new exposure or material risk
+remain corrective work under DL-238 and alone do not block P05 acceptance
+or P06 development. Stop the affected activity and escalate any new exposure,
+sensitive content or failed isolation safeguard. Production remains separate.
+
+**Cloudflare Test as of 2 January 2027.** Automatic stable deployments are paused.
+The custom preview filter includes only `build/DL-238-dist`. Verify settings
+again before each publication. These controls supersede the December trigger
+settings recorded below. Build from the repository root with
+`node scripts/build-test.mjs`, output `dist`. Only the generated Test shell,
+script, stylesheet, manifest, two icons and worker belong in the output.
+This build omits Drive sign-in and the inherited Google Books key.
 Do not use it for Production. Review all new public assets explicitly. Keep
 source, tests, design evidence and development files outside the allowlist.
 
