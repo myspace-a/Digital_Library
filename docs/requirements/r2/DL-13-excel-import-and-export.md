@@ -94,6 +94,8 @@ Show the outcome, actions, source and imported counts, exclusions, records needi
 
 Compare before enrichment. Preserve supplied URLs. Only for new books missing a URL, try shared lookup when online and permitted and report successful enrichment. Replacements use the incoming URL including intentional clearing, subject to omitted-column warnings. Never enrich retained or skipped records. Lookup failure cannot block import. See the [cover reimport example](../../architecture/R2-BOOK-AND-SHELF-MODEL.md#cover-reimport).
 
+The [P04 assessment](DL-27-online-book-search-and-capture.md#p04) found no qualified route for automatic batch cover enrichment. P14 must establish permission and verify edition accuracy before enabling it. An interactive search result alone does not authorise import enrichment.
+
 <a id="rq-030"></a>
 ### RQ-030 — Add new books without modifying existing records absent from the import file
 
