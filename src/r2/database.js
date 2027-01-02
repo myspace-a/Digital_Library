@@ -121,6 +121,32 @@ function validate(state) {
 function apply(tx, state, change) {
   requireValid(change && Object.keys(change).every(k => ['op', 'id', 'data'].includes(k)));
   const {op, id, data} = change;
+  if (['deleteBook', 'deleteShelf', 'mergeShelves'].includes(op)) {
+    const store = op === 'deleteBook' ? 'books' : 'shelves';
+    const current = state[store].get(id);
+    requireValid(current && data && data.expected);
+    // Recheck the confirmation against the live rows under the write lock.
+    requireValid(Object.keys(current).every(k => data.expected[k] === current[k]), 'STALE');
+    if (store === 'shelves') {
+      const members = [...state.books.values()].filter(b => b.shelfId === id);
+      if (op === 'deleteShelf') requireValid(!members.length, 'STALE');
+      else {
+        const destination = state.shelves.get(data.destinationId);
+        requireValid(destination && destination.id !== id &&
+          destination.name === data.destinationName, 'STALE');
+        const confirmed = new Set(data.bookIds);
+        requireValid(members.length === confirmed.size &&
+          members.every(b => confirmed.has(b.id)), 'STALE');
+        for (const book of members) {
+          book.shelfId = destination.id;
+          tx.objectStore('books').put(book);
+        }
+      }
+    }
+    state[store].delete(id);
+    tx.objectStore(store).delete(id);
+    return current;
+  }
   requireValid(['addShelf', 'editShelf', 'addBook', 'editBook'].includes(op));
   const store = op.endsWith('Shelf') ? 'shelves' : 'books';
   const adding = op.startsWith('add');
@@ -180,6 +206,9 @@ function transact(db, changes) {
           return;
         }
         try {
+          if (changes?.some(c => ['deleteBook', 'deleteShelf', 'mergeShelves'].includes(c?.op))) {
+            requireValid(changes.length === 1);
+          }
           result = changes ? changes.map(change => apply(tx, state, change)) : {
             shelves: [...state.shelves.values()], books: [...state.books.values()]
           };

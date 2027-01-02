@@ -14,11 +14,12 @@ from urllib.error import HTTPError
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-FILES = {'index.html','app.js','style.css','manifest.json','icon-192.png','icon-512.png'}
+RUNTIME = {'index.html','app.js','style.css','database.js'}
+FILES = RUNTIME | {'manifest.json','icon-192.png','icon-512.png'}
 BLOCK = ['docs/prototypes/r2/P02-B8.html','docs/PROJECT_WORKFLOW.md',
          'docs/requirements/r2/assets/DL-10/b8-en-01.png','AGENTS.md',
          'scripts/build-test.mjs','tests/dl238/check.py','src/r2/database.js',
-         'tests/p05/run.py','drive-sync.js','.git/config']
+         'tests/p06/run.py','src/r2/app.js','tests/p05/run.py','drive-sync.js','.git/config']
 MARKER = b'DL238_DISPOSABLE_EXCLUDED'
 SW = 'service-worker.js'
 
@@ -27,9 +28,19 @@ def build():
     subprocess.run(['node','scripts/build-test.mjs'],cwd=work,check=True,stdout=subprocess.PIPE)
     assert {p.name for p in dist.iterdir()} == FILES | {SW}
     assert all(p.is_file() and not p.is_symlink() for p in dist.iterdir())
-    assert "const GOOGLE_BOOKS_API_KEY = '';" in (dist/'app.js').read_text()
+    assert (dist/'database.js').read_bytes() == (ROOT/'src/r2/database.js').read_bytes()
+    assert all('GOOGLE_BOOKS_API_KEY' not in (dist/name).read_text() for name in RUNTIME)
     assert 'drive-sync' not in (dist/'index.html').read_text()
     return {p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in dist.iterdir()}
+
+
+def wait_js(page, expression, arg=None):
+    # Evaluate directly so Playwright does not require unsafe-eval in the app CSP.
+    for _ in range(100):
+        if page.evaluate(expression, arg):
+            return
+        page.wait_for_timeout(60)
+    raise AssertionError(expression)
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -87,13 +98,13 @@ def browse(pw,legacy):
         page.on('pageerror',lambda error: errors.append(error.name))
         page.set_default_timeout(10000)
         page.goto(base)
-        page.wait_for_function('!!navigator.serviceWorker.controller')
+        wait_js(page,'!!navigator.serviceWorker.controller')
         if legacy:
             page.evaluate("""async paths=>{
                 localStorage.setItem('dl238','synthetic');
                 for (const path of paths) await (await fetch(path)).text();
             }""",BLOCK[:3])
-            page.wait_for_function("""async paths=>(await Promise.all(paths.map(async path=>
+            wait_js(page,"""async paths=>(await Promise.all(paths.map(async path=>
               (await (await caches.match(path))?.text())==='DL238_DISPOSABLE_EXCLUDED'))).every(Boolean)""",
               arg=BLOCK[:3])
             Handler.legacy=False
@@ -103,8 +114,8 @@ def browse(pw,legacy):
               await (await sw.ready).update();
               window.previousWorker=old;
             }""")
-            page.wait_for_function('navigator.serviceWorker.controller !== window.previousWorker')
-        page.wait_for_function("""async()=> (await caches.keys()).some(n=>n.startsWith('dl-test-shell-'))
+            wait_js(page,'navigator.serviceWorker.controller !== window.previousWorker')
+        wait_js(page,"""async()=> (await caches.keys()).some(n=>n.startsWith('dl-test-shell-'))
             && !(await caches.match('docs/PROJECT_WORKFLOW.md'))
             && (await fetch('AGENTS.md')).status===404""")
         if legacy:
@@ -115,8 +126,14 @@ def browse(pw,legacy):
             if not offline:
                 worker = page.evaluate("async()=> (await fetch('/service-worker.js')).text()")
                 assert worker == (dist/SW).read_text()
+            # A worker-served reload can reset navigator.onLine in headless Chromium.
+            # Check the transition first, then probe a network-only path after reload.
+            wait_js(page,'expected => navigator.onLine === expected', arg=not offline)
             page.reload()
-            assert page.evaluate('navigator.onLine') == (not offline)
+            assert page.evaluate("""async()=> {
+              try {return (await fetch('/service-worker.js',{cache:'no-store'})).ok}
+              catch {return false}
+            }""") == (not offline)
             page.locator('#hamburgerBtn').click()
             page.locator('#sideDrawer').wait_for(state='visible')
             assert page.evaluate("""async paths=>{
@@ -141,7 +158,7 @@ def browse(pw,legacy):
 with tempfile.TemporaryDirectory() as tmp:
     work=Path(tmp)
     dist=work/'dist'
-    for name in FILES | {'scripts/test-worker.js','scripts/build-test.mjs'}:
+    for name in {('src/r2/'+n if n in RUNTIME else n) for n in FILES} | {'scripts/test-worker.js','scripts/build-test.mjs'}:
         (work/name).parent.mkdir(exist_ok=True,parents=True)
         shutil.copyfile(ROOT/name,work/name)
     for name in BLOCK:
@@ -158,12 +175,12 @@ with tempfile.TemporaryDirectory() as tmp:
         (work/BLOCK[1]).write_text('documentation-only edit')
         assert build()==original
         direct()
-        with (work/'style.css').open('a') as f:
+        with (work/'src/r2/style.css').open('a') as f:
             f.write('\n/* synthetic style change */\n')
         changed=build()
         assert {k for k in changed if changed[k]!=original[k]}=={'style.css',SW}
         direct()
-        shutil.copyfile(ROOT/'style.css',work/'style.css')
+        shutil.copyfile(ROOT/'src/r2/style.css',work/'src/r2/style.css')
         assert build()==original
         with sync_playwright() as pw:
             for legacy in (False,True):
