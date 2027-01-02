@@ -2,6 +2,19 @@
 
 See the [R2 book and shelf model](../../architecture/R2-BOOK-AND-SHELF-MODEL.md) for D4–D5 lookup defaults, D6.5 cover precedence and D8 privacy.
 
+<a id="p04"></a>
+## P04 provider decision
+
+On 2 January 2027 the owner approved a conditional strategy for [DL-240](https://myspace-a.atlassian.net/browse/DL-240). The [M0 benchmark](../../testing/r2/M0.md#p04) supports Google Books for interactive search and Open Library as a separate fallback the user can request. Only free routes without payment details qualify. No integration has been released.
+
+**P14 · RQ-081–088 and RQ-092–098.** Send only the requested ISBN or title. Keep Google branding and a prominent book link with each Google result. Keep the two providers' results separate. Show the edition identifiers and conflicts before selection. Require an editable review and preserve the model defaults. A title hit, scan or matching ISBN alone cannot justify an automatic assignment. Keep manual entry and offline saving available.
+
+Treat provider results as temporary until there is a documented basis for retaining each field. Resolve permanent capture, private sync, backup and Excel export separately from remote cover display, URL retention, thumbnail caching and batch lookup. A Save click does not establish reuse rights. Follow [RQ-029](DL-13-excel-import-and-export.md#rq-029) for imports. These remain delivery dependencies.
+
+The preferred design keeps a Books-only key in a Cloudflare Worker secret, with separate Test and Production configurations. Limit destinations, inputs and request rates, authenticate the owner and omit search terms and credentials from logs. Origin checks alone cannot protect the quota. Validate no-card eligibility, authentication, browser access and Android PWA behaviour before adoption. Google sign-in for online lookup is an option to evaluate. Local operations remain independent of sign-in. No anonymous proxy or paid service is approved.
+
+**P18 · RQ-089–090.** Check the selected edition before suggesting a missing publisher. Flag conflicting imprints. Check reliable series names and volume numbers independently. Never infer them from an imprint or title suffix. Leave uncertain fields editable and optional.
+
 ## Requirements
 
 Scenario B adds [RQ-089](#rq-089), [RQ-090](#rq-090). The remaining requirements belong to the Scenario A foundation.

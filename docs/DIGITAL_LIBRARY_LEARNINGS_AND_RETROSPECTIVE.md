@@ -671,6 +671,24 @@ discrepancy remained at acceptance. Functional verification is separate.
   R1 homepage remained and Production was unchanged. Homepage checks alone
   cannot establish direct URL or cache isolation. Follow DL-238.
 
+### 5.5 P03 and P04 investigations — 2 January 2027
+
+- **L-028 — Single-session investigations.** In [P03](https://myspace-a.atlassian.net/browse/DL-239)
+  one equipped session coordinated research, authorised setup, prototypes,
+  evidence analysis and repository updates. Check capabilities first and
+  introduce another environment only when it supplies a missing capability.
+- **L-029 — Owner effort.** P03 required about 180 owner minutes, including
+  configuration and manual testing. Before asking the owner, try direct
+  execution, automation, consolidation or equivalent evidence. In P04 the
+  owner handled the temporary credential and ran one Google benchmark.
+  Automate failure cases and return one sanitised report. Track active owner
+  minutes separately from runtime and elapsed time. P04 minutes were not recorded.
+- **L-030 — Catalogue accuracy.** In [P04](testing/r2/M0.md#p04) Google
+  found the intended work in 39 of 40 title cases. Only three result sets
+  included the requested ISBN. Score work discovery, edition identity,
+  field agreement and cover correctness separately. Distinguish errors
+  from valid empty results.
+
 ------------------------------------------------------------------------
 
 ## 6. Learning register
@@ -795,6 +813,12 @@ Separate environment strategy from hosting-provider selection. Consider using Cl
 
   L-027          Publication     Check exposure.     Reusable         Adopted
 
+  L-028          Investigations  Check capabilities. Reusable         Recorded
+
+  L-029          Owner effort    Automate tests.     Reusable         Recorded
+
+  L-030          Catalogues      Check editions.     Reusable         Recorded
+
   -----------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
@@ -820,3 +844,8 @@ formally adopt it as methodology.
 Consider impact-based approvals, explicit handover evidence and pre-publication
 checks separately for the AI Development Playbook. Project adoption does
 not change that repository.
+
+**P03 and P04 follow-up (L-028 through L-030).** Check tool access and plan
+owner effort at package start. Use separate accuracy measures in P14 and
+P18. Review transfer to other projects separately. These observations do
+not revise the workflow or reopen DL-236 or DL-239.
