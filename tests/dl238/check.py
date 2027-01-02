@@ -112,6 +112,9 @@ def browse(pw,legacy):
         for offline in (False,True):
             Handler.disconnected=offline
             ctx.set_offline(offline)
+            if not offline:
+                worker = page.evaluate("async()=> (await fetch('/service-worker.js')).text()")
+                assert worker == (dist/SW).read_text()
             page.reload()
             assert page.evaluate('navigator.onLine') == (not offline)
             page.locator('#hamburgerBtn').click()

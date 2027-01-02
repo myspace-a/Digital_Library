@@ -43,6 +43,8 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
+  // Let reviewers inspect the deployed worker without caching its script.
+  if (url.pathname === '/service-worker.js') return;
   if (!paths.includes(url.pathname)) {
     event.respondWith(Promise.resolve(new Response('Not found', {status:404})));
     return;
